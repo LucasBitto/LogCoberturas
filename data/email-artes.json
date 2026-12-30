@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2026-12-29T21:32:23Z",
- "lastSuccessfulSync": "2026-12-29T21:32:23Z",
+ "generatedAt": "2026-12-30T01:34:55Z",
+ "lastSuccessfulSync": "2026-12-30T01:34:55Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -2135,23 +2135,25 @@
    "id": "84bce91bf3d07f55ef9dac9bf47cf756f5bdd049efb7830f21019a5a44c30d59",
    "receivedAt": "2026-12-29T13:52:32Z",
    "requestedAt": "2026-12-29T13:52:25Z",
-   "deliveredAt": null,
+   "deliveredAt": "2026-12-30T01:00:49Z",
    "dueAt": null,
    "quantity": null,
    "deliveredQuantity": null,
-   "status": "pendente",
+   "status": "parcial",
    "categories": [],
-   "responsible": null,
-   "adjustmentCount": null,
+   "responsible": "BITTO",
+   "adjustmentCount": 1,
    "needsReview": false,
    "title": "Artes Contratações",
    "requester": "Gasparini, Mariana",
    "pinned": true,
-   "designers": [],
-   "firstDeliveredAt": null,
-   "deliveryCount": 0,
-   "messageCount": 2,
-   "lastActivityAt": "2026-12-29T14:38:45Z",
+   "designers": [
+    "BITTO"
+   ],
+   "firstDeliveredAt": "2026-12-29T23:22:54Z",
+   "deliveryCount": 2,
+   "messageCount": 5,
+   "lastActivityAt": "2026-12-30T01:00:49Z",
    "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQALLIEveN14ZFuKSMIQ1A-SI="
   },
   {
@@ -2176,6 +2178,29 @@
    "messageCount": 1,
    "lastActivityAt": "2026-12-29T20:01:19Z",
    "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQAH4-JU2Vb2VEigSZxqgYG-U="
+  },
+  {
+   "id": "64338f1866c017a8060cfd14f2867c0124c6d8ee97e87077ef617b689da72886",
+   "receivedAt": "2026-12-29T22:35:03Z",
+   "requestedAt": "2026-12-29T22:34:52Z",
+   "deliveredAt": null,
+   "dueAt": null,
+   "quantity": null,
+   "deliveredQuantity": null,
+   "status": "pendente",
+   "categories": [],
+   "responsible": null,
+   "adjustmentCount": null,
+   "needsReview": false,
+   "title": "ARTES - REI DA AMÉRICA",
+   "requester": "Barbosa, Andrey",
+   "pinned": false,
+   "designers": [],
+   "firstDeliveredAt": null,
+   "deliveryCount": 0,
+   "messageCount": 1,
+   "lastActivityAt": "2026-12-29T22:34:52Z",
+   "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQAPt_sCQQBv5BiR1oIzZf_-w="
   }
  ]
 }
