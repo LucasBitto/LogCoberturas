@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2026-12-30T16:34:49Z",
- "lastSuccessfulSync": "2026-12-30T16:34:49Z",
+ "generatedAt": "2026-12-30T17:34:45Z",
+ "lastSuccessfulSync": "2026-12-30T17:34:45Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
