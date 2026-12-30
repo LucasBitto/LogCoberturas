@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2026-12-30T12:34:41Z",
- "lastSuccessfulSync": "2026-12-30T12:34:41Z",
+ "generatedAt": "2026-12-30T13:34:30Z",
+ "lastSuccessfulSync": "2026-12-30T13:34:30Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -1901,7 +1901,7 @@
    "id": "419b832690a4fcff6de50dda360f51e24c69f9f89c6f9329f55e5ec404465e26",
    "receivedAt": "2026-12-24T21:45:57Z",
    "requestedAt": "2026-12-24T21:45:42Z",
-   "deliveredAt": "2026-12-29T15:41:56Z",
+   "deliveredAt": "2026-12-30T13:11:27Z",
    "dueAt": null,
    "quantity": null,
    "deliveredQuantity": null,
@@ -1917,9 +1917,9 @@
     "VICTOR"
    ],
    "firstDeliveredAt": "2026-12-29T15:41:56Z",
-   "deliveryCount": 1,
-   "messageCount": 2,
-   "lastActivityAt": "2026-12-29T15:41:56Z",
+   "deliveryCount": 2,
+   "messageCount": 3,
+   "lastActivityAt": "2026-12-30T13:11:27Z",
    "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQANVLtGaCUD5DozKqgHVAI4I="
   },
   {
