@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2026-12-30T23:34:45Z",
- "lastSuccessfulSync": "2026-12-30T23:34:45Z",
+ "generatedAt": "2026-12-31T00:34:27Z",
+ "lastSuccessfulSync": "2026-12-31T00:34:27Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -2208,23 +2208,25 @@
    "id": "0702d7db2ed8392d9b40246bf093f8a229b1e12735fafe633d5edac8b11aa73f",
    "receivedAt": "2026-12-30T16:00:59Z",
    "requestedAt": "2026-12-30T16:00:39Z",
-   "deliveredAt": null,
+   "deliveredAt": "2026-12-31T00:08:12Z",
    "dueAt": null,
    "quantity": null,
    "deliveredQuantity": null,
-   "status": "pendente",
+   "status": "concluida",
    "categories": [],
-   "responsible": null,
+   "responsible": "BITTO",
    "adjustmentCount": null,
    "needsReview": false,
    "title": "PEDIDO DE CARROSSEL | GRINGOS EM TIMES BRASILEIROS",
    "requester": "Garcia, Giovanna",
    "pinned": false,
-   "designers": [],
-   "firstDeliveredAt": null,
-   "deliveryCount": 0,
-   "messageCount": 1,
-   "lastActivityAt": "2026-12-30T16:00:39Z",
+   "designers": [
+    "BITTO"
+   ],
+   "firstDeliveredAt": "2026-12-31T00:06:25Z",
+   "deliveryCount": 2,
+   "messageCount": 3,
+   "lastActivityAt": "2026-12-31T00:08:12Z",
    "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQAOLXAPi1Bo5Elz3v5d_H1WQ="
   }
  ]
