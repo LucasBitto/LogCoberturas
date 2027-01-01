@@ -1,8 +1,8 @@
 {
  "version": 2,
  "enabled": true,
- "generatedAt": "2027-01-01T14:35:22Z",
- "lastSuccessfulSync": "2027-01-01T14:35:22Z",
+ "generatedAt": "2027-01-01T15:33:42Z",
+ "lastSuccessfulSync": "2027-01-01T15:33:42Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -112,9 +112,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [
-    "Obituário"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -142,9 +140,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [
-    "Obituário"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -172,9 +168,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [
-    "MFM"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -202,9 +196,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [
-    "Obituário"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -232,9 +224,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "parcial",
-   "categories": [
-    "MFM"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -287,9 +277,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [
-    "MFM"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -484,7 +472,6 @@
    "deliveredQuantity": null,
    "status": "concluida",
    "categories": [
-    "MFM",
     "FUT EUROPEU"
    ],
    "responsible": null,
@@ -577,7 +564,6 @@
    "deliveredQuantity": null,
    "status": "parcial",
    "categories": [
-    "MFM",
     "FIM DE ANO"
    ],
    "responsible": null,
@@ -814,7 +800,6 @@
    "deliveredQuantity": null,
    "status": "parcial",
    "categories": [
-    "MFM",
     "FUT EUROPEU"
    ],
    "responsible": "OLAVO",
@@ -985,9 +970,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [
-    "MFM"
-   ],
+   "categories": [],
    "responsible": null,
    "adjustmentCount": 2,
    "needsReview": false,
@@ -1161,9 +1144,7 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [
-    "MFM"
-   ],
+   "categories": [],
    "responsible": "ALICE",
    "adjustmentCount": null,
    "needsReview": false,
