@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2027-01-01T18:33:21Z",
- "lastSuccessfulSync": "2027-01-01T18:33:21Z",
+ "generatedAt": "2027-01-01T18:44:13Z",
+ "lastSuccessfulSync": "2027-01-01T18:44:13Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -1125,7 +1125,8 @@
    "deliveredQuantity": null,
    "status": "concluida",
    "categories": [
-    "FUTBR"
+    "FUTBR",
+    "FUT GERAL"
    ],
    "responsible": "OLAVO",
    "adjustmentCount": 1,
@@ -1327,7 +1328,8 @@
    "deliveredQuantity": null,
    "status": "concluida",
    "categories": [
-    "FUTBR"
+    "FUTBR",
+    "FUT GERAL"
    ],
    "responsible": null,
    "adjustmentCount": null,
@@ -1648,7 +1650,8 @@
    "deliveredQuantity": null,
    "status": "concluida",
    "categories": [
-    "COPA DO MUNDO FEMININA"
+    "COPA DO MUNDO FEMININA",
+    "FUT GERAL"
    ],
    "responsible": null,
    "adjustmentCount": null,
@@ -2124,7 +2127,8 @@
    "deliveredQuantity": null,
    "status": "concluida",
    "categories": [
-    "FUTBR"
+    "FUTBR",
+    "FUT GERAL"
    ],
    "responsible": "DAVI",
    "adjustmentCount": null,
@@ -2173,7 +2177,8 @@
    "status": "pendente",
    "categories": [
     "FUTBR",
-    "FUT EUROPEU"
+    "FUT EUROPEU",
+    "FUT GERAL"
    ],
    "responsible": null,
    "adjustmentCount": null,
@@ -3691,7 +3696,8 @@
    "deliveredQuantity": null,
    "status": "pendente",
    "categories": [
-    "THE BEST"
+    "THE BEST",
+    "FUT GERAL"
    ],
    "responsible": null,
    "adjustmentCount": null,
@@ -3764,7 +3770,8 @@
    "deliveredQuantity": null,
    "status": "pendente",
    "categories": [
-    "THE BEST"
+    "THE BEST",
+    "FUT GERAL"
    ],
    "responsible": null,
    "adjustmentCount": null,
