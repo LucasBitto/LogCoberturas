@@ -6,6 +6,7 @@
  *
  * Uso:  node gerar-pdf.js dia     -> Fluxo-Artes_DIA_AAAA-MM-DD.pdf
  *       node gerar-pdf.js mes     -> Fluxo-Artes_MES_AAAA-MM.pdf
+ *       node gerar-pdf.js demandas -> Fluxo-Artes_DEMANDAS_AAAA-MM.pdf (aba Demandas, mes anterior)
  */
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +17,21 @@ const TZ = 'America/Sao_Paulo';
 const MODO = (process.argv[2] || 'dia').toLowerCase();
 const DATA_FORCADA = (process.env.DATA_ALVO || '').trim();   // opcional: AAAA-MM-DD ou AAAA-MM
 const SAIDA = path.join(__dirname, 'saida');
+
+// O site tem uma tela de senha simples. A propria pagina publica a chave de
+// sessao que ela espera; o robo a le do HTML e abre a sessao (nenhuma senha
+// e usada nem gravada aqui).
+async function liberarSenha(page, site) {
+  try {
+    const html = await (await fetch(site, { cache: 'no-store' })).text();
+    const m = html.match(/Object\.freeze\((\{"key"[^)]*?\})\)/);
+    if (!m) { console.log('Site sem tela de senha.'); return false; }
+    const cfg = JSON.parse(m[1]);
+    await page.evaluateOnNewDocument((k, h) => { try { sessionStorage.setItem(k, h); } catch (e) {} }, cfg.key, cfg.hash);
+    console.log('Tela de senha: sessao liberada para o robo.');
+    return true;
+  } catch (e) { console.warn('Aviso: nao consegui ler a tela de senha: ' + e.message); return false; }
+}
 
 function hojeBR() {
   // AAAA-MM-DD no fuso de Sao Paulo, independente do fuso do runner
@@ -32,11 +48,11 @@ function mesAnterior() {
 
 (async () => {
   const dia = (MODO === 'dia' && /^\d{4}-\d{2}-\d{2}$/.test(DATA_FORCADA)) ? DATA_FORCADA : hojeBR();
-  const mes = MODO === 'mes'
+  const mes = (MODO === 'mes' || MODO === 'demandas')
     ? (/^\d{4}-\d{2}$/.test(DATA_FORCADA) ? DATA_FORCADA : mesAnterior())
     : dia.slice(0, 7);
-  const nome = MODO === 'mes'
-    ? `Fluxo-Artes_MES_${mes}.pdf`
+  const nome = MODO === 'mes' ? `Fluxo-Artes_MES_${mes}.pdf`
+    : MODO === 'demandas' ? `Fluxo-Artes_DEMANDAS_${mes}.pdf`
     : `Fluxo-Artes_DIA_${dia}.pdf`;
 
   fs.mkdirSync(SAIDA, { recursive: true });
@@ -57,6 +73,7 @@ function mesAnterior() {
   page.on('console', m => { if (m.type() === 'error') errosPagina.push('console: ' + m.text().slice(0, 200)); });
   page.on('requestfailed', r => errosPagina.push('rede: ' + r.url().slice(0, 90) + ' -> ' + (r.failure() || {}).errorText));
 
+  await liberarSenha(page, SITE);
   console.log('Abrindo', SITE);
   await page.goto(SITE, { waitUntil: 'networkidle2', timeout: 120000 });
 
@@ -113,9 +130,43 @@ function mesAnterior() {
     throw new Error('O site abriu na tela de Configuracao: o endereco do Apps Script nao esta salvo. ' +
                     'Abra o site, va em Config. e salve a URL que termina em /exec.');
   }
+  if (!diag.temFuncaoDia) {
+    throw new Error('O site nao abriu o aplicativo (tela de senha ou script nao carregado). Status: "' + diag.sync + '".');
+  }
   if (!diag.temBotaoDia && !diag.temFuncaoDia) {
     throw new Error('A pagina carregou mas nao tem os controles de relatorio (titulo: "' + diag.titulo + '"). ' +
                     'Confirme se o index.html publicado no GitHub Pages e a versao atual.');
+  }
+
+
+  if (MODO === 'demandas') {
+    if (!diag.artes) throw new Error('O site nao carregou nenhuma arte (status: "' + diag.sync + '"); PDF de Demandas nao gerado.');
+    await page.evaluate(m => {
+      if (typeof window.show === 'function') window.show('demandas');
+      else { const b = document.querySelector('[data-view="demandas"]'); if (b) b.click(); }
+      const i = document.getElementById('dmMonth');
+      if (i) { i.value = m; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }
+    }, mes);
+    // espera os dados de e-mail (aba Artes por e-mail) para somar chat + e-mail
+    await page.waitForFunction(() => typeof emState !== 'undefined' && !emState.busy && (emState.snapshot || emState.error || emState.missing), { timeout: 60000 }).catch(() => {});
+    const email = await page.evaluate(() => typeof emState !== 'undefined' && emState.snapshot ? 'ok' : (typeof emState !== 'undefined' ? (emState.error || 'sem arquivo') : 'indisponivel'));
+    console.log('Dados de e-mail para Demandas:', email);
+    await new Promise(r => setTimeout(r, 2500));
+    const pronto = await page.evaluate(() => {
+      if (typeof dmPreparePrint !== 'function') return 'funcao de impressao de Demandas nao encontrada';
+      dmPreparePrint('month');
+      return document.body.classList.contains('print-demandas') ? 'ok' : 'o site nao entrou em modo de impressao de Demandas';
+    });
+    if (pronto !== 'ok') throw new Error(pronto);
+    await new Promise(r => setTimeout(r, 3000));
+    const destino = path.join(SAIDA, nome);
+    await page.pdf({ path: destino, format: 'A4', printBackground: true, preferCSSPageSize: true,
+                     margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
+    await browser.close();
+    console.log(`PDF gerado: ${nome} (${Math.round(fs.statSync(destino).size / 1024)} KB)`);
+    const pasta = `Fluxo de Artes TNT - Relatorios/Demandas/${mes.slice(0, 4)}`;
+    fs.writeFileSync(path.join(SAIDA, 'destino.json'), JSON.stringify({ arquivo: nome, pasta }, null, 2));
+    return;
   }
 
   const mesAlvo = MODO === 'mes' ? mes : dia.slice(0, 7);
@@ -144,10 +195,8 @@ function mesAnterior() {
   if (MODO === 'dia') {
     const temDia = await page.evaluate(d => !!document.getElementById('d' + d.replaceAll('-', '')), dia);
     if (!temDia && !diag.artes) {
-      console.log('SEM DADOS: o site nao carregou nenhuma arte. Verifique se o Apps Script esta publicado');
-      console.log('como NOVA VERSAO e respondendo. Nada a gerar.');
       await browser.close();
-      process.exit(0);
+      throw new Error('O site nao carregou nenhuma arte (status: "' + diag.sync + '"). Verifique o Apps Script.');
     }
     if (!temDia) {
       const dias = await page.evaluate(() =>

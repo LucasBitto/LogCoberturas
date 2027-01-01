@@ -3,16 +3,16 @@ name: Relatorios Log de Coberturas (PDF -> OneDrive)
 on:
   schedule:
     - cron: '50 2 * * *'    # 23:50 de Brasilia (fim do dia)
-    - cron: '0 4 1 * *'     # 01:00 de Brasilia do dia 1 (fecha o mes anterior)
+    - cron: '0 4 1 * *'     # 01:00 de Brasilia do dia 1 (fecha o mes anterior: MES + DEMANDAS)
     - cron: '0 11,17,23 * * *'  # revisao de dias editados (08h, 14h e 20h de Brasilia)
   workflow_dispatch:
     inputs:
       modo:
-        description: 'dia, mes ou revisao'
+        description: 'dia, mes, demandas ou revisao'
         required: true
         default: 'dia'
         type: choice
-        options: [dia, mes, revisao]
+        options: [dia, mes, demandas, revisao]
       data:
         description: 'Data especifica para teste (AAAA-MM-DD ou AAAA-MM). Vazio = hoje'
         required: false
@@ -47,7 +47,8 @@ jobs:
         id: modo
         run: |
           if [ "${{ github.event.schedule }}" = "0 4 1 * *" ]; then
-            echo "valor=mes" >> "$GITHUB_OUTPUT"
+            # a revisao fecha o mes anterior (MES e DEMANDAS) e registra no historico
+            echo "valor=revisao" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 11,17,23 * * *" ]; then
             echo "valor=revisao" >> "$GITHUB_OUTPUT"
           elif [ -n "${{ github.event.inputs.modo }}" ]; then

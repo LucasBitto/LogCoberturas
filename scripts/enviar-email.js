@@ -22,9 +22,10 @@ if (!process.env.RELAY_URL || !process.env.RELAY_TOKEN) {
 
 const { arquivo, pasta } = JSON.parse(fs.readFileSync(destinoJson, 'utf8'));
 const ehMes = /_MES_/.test(arquivo);
-const periodo = arquivo.replace(/^Fluxo-Artes_(DIA|MES)_/, '').replace(/\.pdf$/, '');
+const ehDemandas = /_DEMANDAS_/.test(arquivo);
+const periodo = arquivo.replace(/^Fluxo-Artes_(DIA|MES|DEMANDAS)_/, '').replace(/\.pdf$/, '');
 const revisao = process.env.REVISAO === '1';
-const assunto = (ehMes ? '[FLUXO-PDF][MES] ' : '[FLUXO-PDF][DIA] ') + periodo + (revisao ? ' [REVISAO]' : '');
+const assunto = (ehDemandas ? '[FLUXO-PDF][DEMANDAS] ' : ehMes ? '[FLUXO-PDF][MES] ' : '[FLUXO-PDF][DIA] ') + periodo + (revisao ? ' [REVISAO]' : '');
 
 (async () => {
   const pdf = fs.readFileSync(path.join(SAIDA, arquivo)).toString('base64');

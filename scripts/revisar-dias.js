@@ -47,6 +47,22 @@ function digital(artes, janela) {
   return crypto.createHash('sha1').update(base + '||' + j).digest('hex').slice(0, 16);
 }
 
+
+// O site tem uma tela de senha simples. A propria pagina publica a chave de
+// sessao que ela espera; o robo a le do HTML e abre a sessao (nenhuma senha
+// e usada nem gravada aqui).
+async function liberarSenha(page, site) {
+  try {
+    const html = await (await fetch(site, { cache: 'no-store' })).text();
+    const m = html.match(/Object\.freeze\((\{"key"[^)]*?\})\)/);
+    if (!m) { console.log('Site sem tela de senha.'); return false; }
+    const cfg = JSON.parse(m[1]);
+    await page.evaluateOnNewDocument((k, h) => { try { sessionStorage.setItem(k, h); } catch (e) {} }, cfg.key, cfg.hash);
+    console.log('Tela de senha: sessao liberada para o robo.');
+    return true;
+  } catch (e) { console.warn('Aviso: nao consegui ler a tela de senha: ' + e.message); return false; }
+}
+
 (async () => {
   const estado = carregarEstado();
   const hoje = hojeBR();
@@ -61,6 +77,7 @@ function digital(artes, janela) {
   });
   const page = await browser.newPage();
   await page.emulateTimezone(TZ);
+  await liberarSenha(page, SITE);
   await page.goto(SITE, { waitUntil: 'networkidle2', timeout: 120000 });
   // O app guarda a lista em variavel interna (nao visivel de fora), mas
   // mantem uma copia no armazenamento local. E de la que lemos.
@@ -105,7 +122,7 @@ function digital(artes, janela) {
     } else {
       console.log('  verifique se o Apps Script esta publicado como NOVA VERSAO e respondendo.');
     }
-    process.exit(0);
+    process.exit(1);   // falha visivel: o robo nao conseguiu ler o site
   }
   console.log(`Artes lidas do site: ${dados.artes.length}`);
 
@@ -143,8 +160,35 @@ function digital(artes, janela) {
     process.exit(0);
   }
 
+
+  // Fechamento do mes anterior (MES e DEMANDAS): se ainda nao saiu, gera agora.
+  if (process.env.MARCAR_SEM_GERAR !== '1') {
+    estado.meses = estado.meses || {};
+    const [ah, mh] = hoje.split('-').map(Number);
+    const dm = new Date(Date.UTC(ah, mh - 2, 1));
+    const mesAnt = `${dm.getUTCFullYear()}-${String(dm.getUTCMonth() + 1).padStart(2, '0')}`;
+    for (const tipo of ['mes', 'demandas']) {
+      const chave = tipo + ':' + mesAnt;
+      if (estado.meses[chave]) continue;
+      console.log(`\n--- fechamento ${tipo} ${mesAnt} (ainda nao enviado) ---`);
+      try {
+        const marca = path.join(__dirname, 'saida', 'destino.json');
+        fs.rmSync(marca, { force: true });
+        execFileSync('node', [path.join(__dirname, 'gerar-pdf.js'), tipo], {
+          stdio: 'inherit', env: { ...process.env, DATA_ALVO: mesAnt, SITE_URL: SITE, REVISAO: '' }
+        });
+        if (!fs.existsSync(marca)) { console.log('  (sem PDF gerado)'); continue; }
+        execFileSync('node', [path.join(__dirname, 'enviar-email.js')], { stdio: 'inherit', env: { ...process.env, REVISAO: '' } });
+        estado.meses[chave] = new Date().toISOString();
+        fs.rmSync(marca, { force: true });
+      } catch (e) { console.log(`  FALHOU ${chave}: ${e.message.split('\n')[0]}`); }
+    }
+  }
+
   if (!pendentes.length) {
-    console.log('Tudo em dia: nenhum PDF precisa ser refeito.');
+    estado.revisadoEm = new Date().toISOString();
+    fs.writeFileSync(ESTADO, JSON.stringify(estado, null, 2));
+    console.log('Tudo em dia: nenhum PDF de dia precisa ser refeito.');
     process.exit(0);
   }
 
