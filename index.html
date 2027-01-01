@@ -617,6 +617,16 @@ html.tnt-locked .lock-screen{display:grid;place-items:center;min-height:100vh;mi
 .dm-criteria summary{cursor:pointer;font-weight:650}.dm-criteria p{font-size:11px;color:var(--muted);line-height:1.65}
 .dm-cat-table{inline-size:100%;border-collapse:collapse;font-size:11px}.dm-cat-table th,.dm-cat-table td{border:1px solid #ccd5e0;padding:4px 6px;text-align:center}.dm-cat-table th[scope=row]{text-align:start}.dm-cat-total th,.dm-cat-total td{font-weight:800;border-block-start:2px solid var(--line)}
 .dm-print{display:none}
+.dm-adj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:10px}.dm-import{cursor:pointer}.dm-import:focus-within{outline:2px solid var(--cyan)}.dm-adj-msg{font-size:12px;font-weight:650;min-block-size:1em;margin:6px 0 0}
+.dm-table .dm-cell{all:unset;box-sizing:border-box;display:block;inline-size:100%;min-block-size:18px;min-inline-size:22px;text-align:center;cursor:cell;border-radius:3px;color:inherit;font:inherit}
+.dm-table .dm-cell:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}.dm-table .dm-cell:focus-visible{outline:2px solid var(--text);outline-offset:-1px}
+.dm-table td.dm-edited{position:relative;font-weight:800;text-decoration:underline dotted;text-underline-offset:2px}.dm-table td.dm-edited .dm-cell{text-decoration:underline dotted;text-underline-offset:2px}
+.dm-table td.dm-edited::after{content:"";position:absolute;top:2px;right:2px;inline-size:4px;block-size:4px;border-radius:50%;background:var(--text);opacity:.75}
+.dm-cell-editor{display:inline-flex;flex-direction:column;gap:2px;align-items:center}.dm-cell-input{inline-size:52px;font:inherit;font-size:12px;padding:2px 3px;border:2px solid var(--text);border-radius:4px;background:var(--surface);color:var(--text);text-align:center}.dm-cell-input[aria-invalid=true]{border-color:var(--danger,#c00)}
+.dm-cell-auto{font:inherit;font-size:9px;padding:1px 4px;border:1px solid var(--line);border-radius:4px;background:var(--surface2);color:var(--text);cursor:pointer}
+.dm-legacy-tag{font-size:8px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.dm-svg .dm-cg-band{fill:transparent}.dm-svg .dm-track-soft{fill:var(--surface2)}.dm-svg .dm-val-sm{font-size:8px}
+.dm-catg .dm-lbl{font-size:10px}
 .flag-mark{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:650;line-height:1.2;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--text);white-space:nowrap}.flag-mark .ui-icon{inline-size:11px;block-size:11px}.flag-compact{font-size:9px;padding:1px 6px}
 .tvlabels .flag-mark{font-size:13px;padding:3px 9px;border-color:var(--tv-line,var(--line));background:transparent;color:var(--tv-ink,var(--text))}
 .new-flags{display:flex;flex-wrap:wrap;gap:8px 16px;margin-block:4px 8px}.new-flags label{display:inline-flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;color:var(--text)}
@@ -641,8 +651,12 @@ html.tnt-locked .lock-screen{display:grid;place-items:center;min-height:100vh;mi
  #dmPrint .dm-block{break-inside:avoid}#dmPrint thead{display:table-header-group}#dmPrint .dm-dot{inline-size:5px;block-size:5px;margin-inline-end:2px}#dmPrint .dm-block th[scope=row]{box-shadow:inset 2px 0 0 var(--dm-c)}
  #dmPrint .dm-print-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;break-inside:avoid}#dmPrint .dm-print-two .dm-svg{max-block-size:60mm}
  #dmPrint .dm-cat-table{font-size:8px;break-inside:avoid}#dmPrint .dm-cat-table th,#dmPrint .dm-cat-table td{padding:2px 4px;line-height:1.2;border-color:#c9d3df;color:#162a4d}#dmPrint .dm-cat-table thead th{background:#f3f6fa}#dmPrint .dm-cat-total td,#dmPrint .dm-cat-total th{font-weight:800;background:#f3f6fa}
+ #dmPrint .dm-table td.dm-edited{text-decoration:underline dotted}#dmPrint .dm-table td.dm-edited::after{display:none}#dmPrint .dm-adj-note{color:#162a4d}#dmPrint .dm-print-cat .dm-catg{max-block-size:172mm}
  #dmPrint .dm-print-note,#dmPrint .dm-print-criteria p{font-size:8.5px;color:#52637b;line-height:1.5;margin:3px 0}
 }
+.dm-share{margin-block:6px 0}.dm-share-ok{color:var(--text);border-inline-start:3px solid var(--green,#17935a);padding-inline-start:9px}
+.dm-migrate{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-block-start:10px;padding:10px 12px;border:1px solid var(--line);border-inline-start:4px solid var(--amber,#d98a00);border-radius:8px;background:var(--surface2);font-size:12px;font-weight:650;color:var(--text)}
+.dm-migrate[hidden]{display:none!important}
 
 /* Demandas em aberto (Artes por e-mail) */
 .od-panel{--od-late:#b42318;--od-warn:#9a5b00;--od-ok:#17793f}
@@ -735,14 +749,14 @@ html.tnt-locked .lock-screen{display:grid;place-items:center;min-height:100vh;mi
 <section id="emInsights" hidden><div class="em-grid"><section class="panel"><h2>Evolução por dia</h2><p class="muted em-small">Artes com quantidade identificada · conforme a data de referência. Dias sem registros não comprovam ausência de demanda.</p><div class="em-bars" id="emDays"></div><div class="actions"><button class="btn small" type="button" id="emChartPrev">Anterior</button><span class="muted em-small" id="emChartInfo"></span><button class="btn small" type="button" id="emChartNext">Próxima</button></div></section><section class="panel"><h2>Artes por categoria</h2><p class="muted em-small">Um pedido pode ter mais de uma categoria; as barras podem se sobrepor.</p><div class="em-bars" id="emCats"></div></section><section class="panel"><h2>Situação dos pedidos</h2><p class="muted em-small">Quantidade de pedidos, não de peças.</p><div class="em-bars" id="emStatuses"></div></section><section class="panel"><h2>Designers que enviaram</h2><p class="muted em-small">Pedidos com envio de cada pessoa, em ordem alfabética. Participação, não avaliação.</p><div class="em-bars" id="emDesignersBars"></div></section><section class="panel"><h2>Pedidos por solicitante</h2><p class="muted em-small">Até 10 solicitantes com mais pedidos no recorte.</p><div class="em-bars" id="emRequesters"></div></section><section class="panel"><h2>Resumo do recorte</h2><div id="emSummary"></div></section></div></section>
 <section id="emReports" class="panel" hidden><h2>Relatórios das artes por e-mail</h2><p class="muted em-small">PDF diário ou mensal e CSV mantêm os filtros de categoria, responsável, situação, fixados, busca e data de referência, e incluem título, solicitante, designers e fixado. Dados faltantes são identificados, não estimados.</p><div class="em-report-controls"><label>Dia do relatório<input class="input" id="emReportDay" type="date"></label><button class="btn small" type="button" id="emPrintDay">PDF diário</button><label>Mês do relatório<input class="input" id="emReportMonth" type="month"></label><button class="btn small" type="button" id="emPrintMonth">PDF mensal</button><button class="btn small" type="button" id="emCsv">CSV do recorte atual</button></div><p class="muted em-small">PDF abre a impressão do navegador: escolha Salvar como PDF. Não inclui relatórios da operação.</p></section>
 <details class="panel em-criteria"><summary>Critérios e limitações</summary><p>Arte efetivamente enviada = aprovada/concluída. Uma promessa de envio ou um anexo isolado não confirma entrega. Envios parciais não concluem todas as peças.</p><p>Quantidade desconhecida não é estimada como uma arte. Pedidos, artes e mensagens são unidades diferentes. Respostas da mesma conversa não viram pedidos duplicados; conversas com múltiplos briefings ficam a revisar.</p><p>Identificação automática conservadora: campos ambíguos ficam a revisar. Não existe ranking de responsáveis. Ajustes contam somente ocorrências identificadas, não erros ou avaliação de qualidade.</p><p>Datas usam America/Sao_Paulo, com corte operacional à 01h. O filtro por entrega exclui pedidos sem data de entrega. Tempo entre pedido e envio é intervalo de atendimento, não horas trabalhadas.</p><p>Consulta de atualização enquanto esta aba está aberta. O processamento depende da automação externa instalada; agendamentos e publicação podem atrasar. Não é tempo real instantâneo.</p></details></details></section>
-<section id="demandasView" class="hidden"><div class="hero"><div><div class="eyebrow">PLANILHA DIÁRIA · CHAT + E-MAIL</div><h1>Demandas</h1><p class="muted">Artes por dia e por núcleo, como na planilha DEMANDAS: chat (log), e-mail, alterações, venda HBO Max e entrega comercial. Somente leitura — nada aqui altera os pedidos.</p><p id="dmOpenNow" class="dm-open-now" hidden></p></div></div>
-<section class="panel dm-controls-panel" aria-label="Filtros de demandas"><div class="dm-controls"><label>Mês<input class="input" type="month" id="dmMonth"></label><label>Responsável<select class="input" id="dmDesigner"><option value="">Todos os responsáveis</option></select></label><label class="em-check"><input type="checkbox" id="dmShowEmpty"> Mostrar categorias sem registros</label></div>
+<section id="demandasView" class="hidden"><div class="hero"><div><div class="eyebrow">PLANILHA DIÁRIA · CHAT + E-MAIL</div><h1>Demandas</h1><p class="muted">Artes por dia e por núcleo, como na planilha DEMANDAS: chat (log), e-mail, alterações, venda HBO Max e entrega comercial. As 11 categorias oficiais aparecem sempre, com 4 linhas cada. Ajustes manuais na grade nunca alteram os pedidos.</p><p id="dmOpenNow" class="dm-open-now" hidden></p></div></div>
+<section class="panel dm-controls-panel" aria-label="Filtros de demandas"><div class="dm-controls"><label>Mês<input class="input" type="month" id="dmMonth"></label><label>Responsável<select class="input" id="dmDesigner"><option value="">Todos os responsáveis</option></select></label></div>
 <div class="dm-actions"><button class="btn small" type="button" data-action="dmPrintMonth">PDF do mês</button><span class="dm-year-pick"><label for="dmYear">Ano</label><select class="input" id="dmYear"></select><button class="btn small" type="button" data-action="dmPrintYear">PDF do ano</button></span><button class="btn small" type="button" data-action="dmCopy">Copiar tabela</button><button class="btn small" type="button" data-action="dmCsv">CSV</button></div>
 <p id="dmEmailNote" class="muted dm-note" role="status" aria-live="polite"></p></section>
 <div id="dmKpis" class="dm-kpis" aria-label="Indicadores do mês"></div>
 <section class="panel"><h2>Artes por dia</h2><p class="muted dm-note">Barras empilhadas: chat (log) e e-mail, por dia operacional (corte às 01h).</p><div id="dmDailyChart" class="dm-chart"></div></section>
 <div class="dm-chart-grid"><section class="panel"><h2>Artes por categoria</h2><p class="muted dm-note">Chat + e-mail. Cada arte conta em uma única categoria.</p><div id="dmCatChart" class="dm-chart"></div></section><section class="panel"><h2>Composição do mês</h2><p class="muted dm-note">Cada indicador é contado à parte; alteração, venda e entrega não somam no total de artes.</p><div id="dmCompChart" class="dm-chart"></div></section></div>
-<section class="panel"><h2 id="dmGridTitle">Tabela diária</h2><div class="dm-scroll" tabindex="0" role="region" aria-labelledby="dmGridTitle"><div id="dmGrid"></div></div></section>
+<section class="panel"><h2 id="dmGridTitle">Tabela diária</h2><p id="dmEditNote" class="muted dm-note" role="note"></p><p id="dmShareNote" class="dm-note dm-share" role="status" aria-live="polite"></p><div id="dmMigrate" class="dm-migrate" role="region" aria-label="Ajustes locais" hidden><span id="dmMigrateText"></span><button type="button" class="btn small primary" data-action="dmMigrate">Enviar para todos</button><button type="button" class="btn small" data-action="dmMigrateDiscard">Descartar</button></div><div class="dm-adj-actions"><button type="button" class="btn small" id="dmClearAdj" data-action="dmClearAdj">Limpar ajustes deste mês</button><button type="button" class="btn small" data-action="dmAdjRefresh">Atualizar ajustes</button><button type="button" class="btn small" data-action="dmAdjExport">Exportar ajustes</button><label class="btn small dm-import">Importar ajustes<input type="file" id="dmAdjImport" accept="application/json,.json" class="sr-only"></label></div><p id="dmAdjMsg" class="dm-adj-msg" role="status" aria-live="polite"></p><div class="dm-scroll" tabindex="0" role="region" aria-labelledby="dmGridTitle"><div id="dmGrid"></div></div></section>
 <details class="panel em-criteria dm-criteria"><summary>Critérios de contagem</summary><div id="dmCriteria"></div></details>
 </section>
 <section id="settingsView" class="hidden"><section class="panel appearance-panel" aria-labelledby="appearanceHeading">
@@ -1081,7 +1095,7 @@ function coverageOptions(w){
     fillDesignerSelect(el,names,value,'Selecione');
   });
 }async function loadCoverageWindows(silent=true){if(!API.endsWith('/exec'))return false;try{let r=await api({action:'listCoverageWindows'}),list=r.windows||[];coverageWindows=Object.fromEntries(list.map(w=>[String(w.date).slice(0,10),w]));if(!coverageDirty)renderCoverage();return true}catch(e){console.warn('Janelas indisponíveis:',e);if(!coverageDirty)renderCoverage();if(!silent)toast('Não foi possível atualizar as janelas');return false}}function renderCoverage(){coverageDirty=false;currentCoverage=windowForDate($('date').value);if(!$('coverageStart'))return;let date=$('date').value;if($('coverageDate'))$('coverageDate').value=date;let w=windowForDate(date);currentCoverage=w;coverageOptions(w);$('coverageStart').value=w?.startTime||'';$('coverageEnd').value=w?.endTime||'';$('coverageOpenedBy').value=w?.openedBy||'';$('coverageClosedBy').value=w?.closedBy||'';$('coverageObs').value=w?.obs||'';let el=$('coverageState'),dur=coverageDuration(w);el.className='coverage-status '+(!w?.endTime?'open':'');el.textContent=w?(w.endTime?'● Cobertura encerrada':'● Cobertura aberta'):'● Cobertura sem horário definido';$('coverageSummary').innerHTML=w?`<span>Data: <b>${date.split('-').reverse().join('/')}</b></span><span>Janela: <b>${w.startTime||'–'} → ${w.endTime||'aberta'}</b></span><span>Duração: <b>${durationLabel(dur)}</b></span>`:''}async function saveCoverage(){if(!$('coverageStart'))return;let data={action:'saveCoverageWindow',date:$('date').value,startTime:normHora($('coverageStart').value),endTime:normHora($('coverageEnd').value),openedBy:$('coverageOpenedBy').value,closedBy:$('coverageClosedBy').value,obs:$('coverageObs').value.trim()};if(!data.startTime)return toast('Informe o horário de entrada');try{await api(data);coverageDirty=false;toast('Janela da cobertura salva');await loadCoverageWindows();render()}catch(e){console.error(e);toast('Erro ao salvar cobertura')}}function coverageHeader(data,date,mode){if(mode==='day'){let w=effectiveWindow(date),n=coverageDuration(w),inside=data.filter(x=>inCoverageWindow(x.requestedAt,w)).length;return `<h2>Janela da cobertura</h2><table class="coverage-table"><tr><th>Data operacional</th><th>Entrada</th><th>Saída</th><th>Duração</th><th>Aberto por</th><th>Fechado por</th><th>Artes na janela</th></tr><tr><td>${formatDateBR(date)}</td><td>${w.startTime}</td><td>${w.endTime}</td><td>${durationLabel(n)}</td><td>${esc(w.openedBy||'–')}</td><td>${esc(w.closedBy||'–')}</td><td>${inside}</td></tr></table>${w.obs?`<p><b>Observação:</b> ${esc(w.obs)}</p>`:''}${w.fallback?'<p><small>Janela padrão usada: 01:00 até 00:59.</small></p>':''}`}let dates=[...new Set(data.map(operationalDate))].sort(),rows=dates.map(d=>{let w=effectiveWindow(d),n=coverageDuration(w),count=data.filter(x=>operationalDate(x)===d&&inCoverageWindow(x.requestedAt,w)).length;return `<tr><td>${formatDateBR(d)}</td><td>${w.startTime}</td><td>${w.endTime}</td><td>${durationLabel(n)}</td><td>${count}</td><td>${n?Math.round(count/(n/60)*10)/10:'–'}</td></tr>`}).join(''),total=dates.reduce((a,d)=>a+(coverageDuration(effectiveWindow(d))||0),0);return `<h2>Janelas da cobertura no período</h2><table class="coverage-table"><thead><tr><th>Data</th><th>Entrada</th><th>Saída</th><th>Duração</th><th>Artes</th><th>Artes/h</th></tr></thead><tbody>${rows}</tbody></table><p><b>Total coberto:</b> ${durationLabel(total)} • <b>Média diária:</b> ${dates.length?durationLabel(Math.round(total/dates.length)):'–'}</p>`}
-async function apiRequest(body,tentativa){tentativa=tentativa||0;let opc=body?{method:'POST',redirect:'follow',body:JSON.stringify(body)}:{redirect:'follow'},r,txt;try{r=await fetch(API,opc);txt=await r.text()}catch(err){if(tentativa<2){await espera(700*(tentativa+1));return apiRequest(body,tentativa+1)}throw Error('Sem conexão com o servidor')}let j;try{j=JSON.parse(txt)}catch(err){if(/accounts\.google\.com|sign in|fa\u00e7a login/i.test(txt))throw Error('O Apps Script pediu login: publique com acesso \u201cQualquer pessoa\u201d');if(tentativa<2){await espera(700*(tentativa+1));return apiRequest(body,tentativa+1)}throw Error('O servidor respondeu algo que não é JSON (HTTP '+(r?r.status:'?')+'). Reimplante o Apps Script como NOVA VERSÃO.')}if(!r.ok||j.ok===false)throw Error(j.error||('HTTP '+r.status));return j}async function api(body,tentativa){if(!body||String(body.action||'').startsWith('list'))return apiRequest(body,tentativa);tvSync.sending++;if(tvVisible())tvRenderSync();try{return await apiRequest(body,tentativa)}catch(e){tvSync.failed=true;throw e}finally{tvSync.sending--;if(tvVisible())tvRenderSync()}}function espera(ms){return new Promise(r=>setTimeout(r,ms))}function erroLegivel(e){let m=(e&&e.message)?String(e.message):String(e||'');return m.slice(0,140)}/* fila de gravacoes que falharam: nada se perde quando a conexao cai */let fila=[];try{fila=JSON.parse(localStorage.getItem('tnt_fila')||'[]')}catch(e){fila=[]}function salvaFila(){try{localStorage.setItem('tnt_fila',JSON.stringify(fila))}catch(e){}pintaFila()}function pintaFila(){let el=$('sync');if(!el)return;if(fila.length){el.textContent='⏳ '+fila.length+' pendente'+(fila.length>1?'s':'');el.classList.remove('ok')}}function enfileira(op){fila.push(op);salvaFila()}async function escoaFila(){if(!fila.length||!API.endsWith('/exec'))return;let restante=[];for(let op of fila){try{const r=await api(op);if(op.action==='create'){const real=r&&(r.id||r.item?.id),pending=items.find(x=>x.__fila&&((op.clientTempId&&String(x.id)===op.clientTempId)||(!op.clientTempId&&Object.keys(op.item||{}).every(k=>JSON.stringify(x[k]??'')===JSON.stringify(op.item[k]??'')))));if(real&&pending){pending.id=String(real);delete pending.__fila;guardaCache()}}}catch(e){restante.push(op)}}let enviados=fila.length-restante.length;fila=restante;salvaFila();if(enviados){toast(enviados+' alteração(ões) pendente(s) enviada(s)');await load()}}setInterval(escoaFila,20000);window.addEventListener('online',escoaFila);let loadingItems=false,ultimaJanela=0,ultimaAssinatura='';async function load(){renderCheckpoint();loadQueueState();resetDesignerEndpoint();if(loadingItems)return;if(!API.endsWith('/exec')){$('config').classList.remove('hidden');return render()}loadingItems=true;const endpoint=API;if(!fila.length)$('sync').textContent='Atualizando...';try{let response=await api();if(endpoint!==API)return;acceptDesignerState(response,endpoint);if(!Array.isArray(response.items))throw Error('Resposta sem lista de pedidos válida');let vindos=response.items;tvSync.lastGet=Date.now();tvSync.failed=false;tvRemember(vindos);let presos=items.filter(function(x){return x.__pendente||x.__fila});let ids={};vindos.forEach(function(x){ids[String(x.id)]=1});items=vindos.concat(presos.filter(function(x){return !ids[String(x.id)]}));guardaCache();if(!fila.length){$('sync').textContent='Sincronizado';$('sync').classList.add('ok')}else pintaFila();let assinatura=JSON.stringify(items);if(assinatura!==ultimaAssinatura){ultimaAssinatura=assinatura;render()}if(Date.now()-ultimaJanela>60000){ultimaJanela=Date.now();loadCoverageWindows(true)}}catch(e){console.error(e);if(endpoint===API){designersReady=false;renderDesignerSettings();designerMessage('Não foi possível confirmar a lista compartilhada: '+erroLegivel(e)+'. Gestão bloqueada até reconectar.',true)}tvSync.failed=true;if(tvVisible())tvRenderSync();$('sync').textContent='Erro';toast('Erro de conexão')}finally{loadingItems=false;if(tvVisible())renderTv();if(endpoint!==API)agendaSync(1)}}function guardaCache(){try{localStorage.setItem('tnt_items_cache',JSON.stringify(items))}catch(e){}}let syncTimer=null;function agendaSync(ms){clearTimeout(syncTimer);syncTimer=setTimeout(function(){load()},ms||2500)}function aplicaLocal(id,patch){let x=items.find(a=>String(a.id)===String(id));if(x){Object.assign(x,patch);guardaCache();render()}}function update(id,patch){const previous=items.find(x=>String(x.id)===String(id));if(previous&&(previous.__pendente||previous.__fila||String(previous.id).startsWith('tmp-'))){toast('Aguarde a confirmação do envio deste pedido antes de editar.');return Promise.resolve(false)}if(previous&&Object.prototype.hasOwnProperty.call(patch,'notes')&&splitAdjustNotes(patch.notes).entries===null){const saved=splitAdjustNotes(previous.notes);if(saved.entries!==null)patch=Object.assign({},patch,{notes:packAdjustNotes(patch.notes,saved.entries)})}if(isSuggestion(items.find(x=>String(x.id)===String(id)))&&Object.prototype.hasOwnProperty.call(patch,'requestedAt')){patch=Object.assign({},patch);delete patch.requestedAt;if(!Object.keys(patch).length)return Promise.resolve()}aplicaLocal(id,patch);let op={action:'update',id:String(id),patch};return api(op).then(function(){agendaSync()}).catch(function(e){enfileira(op);toast('Sem conexão — alteração salva e será enviada ('+erroLegivel(e)+')')})}async function remove(id){if(!confirm('Excluir para todos?'))return;try{await api({action:'delete',id:String(id)});await load();toast('Arte excluída')}catch(e){toast('Erro ao excluir')}}
+async function apiRequest(body,tentativa){tentativa=tentativa||0;let opc=body?{method:'POST',redirect:'follow',body:JSON.stringify(body)}:{redirect:'follow'},r,txt;try{r=await fetch(API,opc);txt=await r.text()}catch(err){if(tentativa<2){await espera(700*(tentativa+1));return apiRequest(body,tentativa+1)}throw Error('Sem conexão com o servidor')}let j;try{j=JSON.parse(txt)}catch(err){if(/accounts\.google\.com|sign in|fa\u00e7a login/i.test(txt))throw Error('O Apps Script pediu login: publique com acesso \u201cQualquer pessoa\u201d');if(tentativa<2){await espera(700*(tentativa+1));return apiRequest(body,tentativa+1)}throw Error('O servidor respondeu algo que não é JSON (HTTP '+(r?r.status:'?')+'). Reimplante o Apps Script como NOVA VERSÃO.')}if(!r.ok||j.ok===false)throw Error(j.error||('HTTP '+r.status));return j}async function api(body,tentativa){if(!body||String(body.action||'').startsWith('list'))return apiRequest(body,tentativa);tvSync.sending++;if(tvVisible())tvRenderSync();try{return await apiRequest(body,tentativa)}catch(e){tvSync.failed=true;throw e}finally{tvSync.sending--;if(tvVisible())tvRenderSync()}}function espera(ms){return new Promise(r=>setTimeout(r,ms))}function erroLegivel(e){let m=(e&&e.message)?String(e.message):String(e||'');return m.slice(0,140)}/* fila de gravacoes que falharam: nada se perde quando a conexao cai */let fila=[];try{fila=JSON.parse(localStorage.getItem('tnt_fila')||'[]')}catch(e){fila=[]}function salvaFila(){try{localStorage.setItem('tnt_fila',JSON.stringify(fila))}catch(e){}pintaFila()}function pintaFila(){let el=$('sync');if(!el)return;if(fila.length){el.textContent='⏳ '+fila.length+' pendente'+(fila.length>1?'s':'');el.classList.remove('ok')}}function enfileira(op){fila.push(op);salvaFila()}async function escoaFila(){if(!fila.length||!API.endsWith('/exec'))return;let restante=[];for(let op of fila){try{const r=await api(op);if(op.action==='create'){const real=r&&(r.id||r.item?.id),pending=items.find(x=>x.__fila&&((op.clientTempId&&String(x.id)===op.clientTempId)||(!op.clientTempId&&Object.keys(op.item||{}).every(k=>JSON.stringify(x[k]??'')===JSON.stringify(op.item[k]??'')))));if(real&&pending){pending.id=String(real);delete pending.__fila;guardaCache()}}}catch(e){restante.push(op)}}let enviados=fila.length-restante.length;fila=restante;salvaFila();if(enviados){toast(enviados+' alteração(ões) pendente(s) enviada(s)');await load()}}setInterval(escoaFila,20000);window.addEventListener('online',escoaFila);let loadingItems=false,ultimaJanela=0,ultimaAssinatura='';async function load(){renderCheckpoint();loadQueueState();resetDesignerEndpoint();if(loadingItems)return;if(!API.endsWith('/exec')){$('config').classList.remove('hidden');return render()}loadingItems=true;const endpoint=API;if(!fila.length)$('sync').textContent='Atualizando...';try{let response=await api();if(endpoint!==API)return;acceptDesignerState(response,endpoint);dmAcceptServer(response);if(!Array.isArray(response.items))throw Error('Resposta sem lista de pedidos válida');let vindos=response.items;tvSync.lastGet=Date.now();tvSync.failed=false;tvRemember(vindos);let presos=items.filter(function(x){return x.__pendente||x.__fila});let ids={};vindos.forEach(function(x){ids[String(x.id)]=1});items=vindos.concat(presos.filter(function(x){return !ids[String(x.id)]}));guardaCache();if(!fila.length){$('sync').textContent='Sincronizado';$('sync').classList.add('ok')}else pintaFila();let assinatura=JSON.stringify(items);if(assinatura!==ultimaAssinatura){ultimaAssinatura=assinatura;render()}if(Date.now()-ultimaJanela>60000){ultimaJanela=Date.now();loadCoverageWindows(true)}}catch(e){console.error(e);if(endpoint===API){designersReady=false;renderDesignerSettings();designerMessage('Não foi possível confirmar a lista compartilhada: '+erroLegivel(e)+'. Gestão bloqueada até reconectar.',true)}tvSync.failed=true;if(tvVisible())tvRenderSync();$('sync').textContent='Erro';toast('Erro de conexão')}finally{loadingItems=false;if(tvVisible())renderTv();if(endpoint!==API)agendaSync(1)}}function guardaCache(){try{localStorage.setItem('tnt_items_cache',JSON.stringify(items))}catch(e){}}let syncTimer=null;function agendaSync(ms){clearTimeout(syncTimer);syncTimer=setTimeout(function(){load()},ms||2500)}function aplicaLocal(id,patch){let x=items.find(a=>String(a.id)===String(id));if(x){Object.assign(x,patch);guardaCache();render()}}function update(id,patch){const previous=items.find(x=>String(x.id)===String(id));if(previous&&(previous.__pendente||previous.__fila||String(previous.id).startsWith('tmp-'))){toast('Aguarde a confirmação do envio deste pedido antes de editar.');return Promise.resolve(false)}if(previous&&Object.prototype.hasOwnProperty.call(patch,'notes')&&splitAdjustNotes(patch.notes).entries===null){const saved=splitAdjustNotes(previous.notes);if(saved.entries!==null)patch=Object.assign({},patch,{notes:packAdjustNotes(patch.notes,saved.entries)})}if(isSuggestion(items.find(x=>String(x.id)===String(id)))&&Object.prototype.hasOwnProperty.call(patch,'requestedAt')){patch=Object.assign({},patch);delete patch.requestedAt;if(!Object.keys(patch).length)return Promise.resolve()}aplicaLocal(id,patch);let op={action:'update',id:String(id),patch};return api(op).then(function(){agendaSync()}).catch(function(e){enfileira(op);toast('Sem conexão — alteração salva e será enviada ('+erroLegivel(e)+')')})}async function remove(id){if(!confirm('Excluir para todos?'))return;try{await api({action:'delete',id:String(id)});await load();toast('Arte excluída')}catch(e){toast('Erro ao excluir')}}
 function historicalDesigners(){
   return [...new Set([...DESIGNERS,...items.map(x=>x.designer).filter(n=>typeof n==='string'&&n),...[quick,$('repDesigner').value].filter(n=>n&&n!=='todos')])];
 }
@@ -1683,13 +1697,15 @@ function initEmail(){const nowKey=emLocalKey(new Date().toISOString());['emDay',
 
 // Demandas: daily arts grid (chat + e-mail) that replaces the DEMANDAS spreadsheet. Read-only; never writes records.
 const DM_KINDS=['chat','email','alt','venda','entrega'];
-const DM_LABEL={chat:'CHAT',email:'E-MAIL',alt:'ALTERAÇÃO',venda:'VENDA HBOMAX',entrega:'ENTREGA'};
+const DM_LABEL={chat:'CHAT',email:'E-MAIL',alt:'ALTERAÇÃO',venda:'VENDA HBO MAX',entrega:'ENTREGA COMERCIAL'};
+const DM_ROW_KINDS=['chat','email','alt','venda'];
+const DM_ADJ_KEY='tnt.logCoberturas.demandasAjustes.v1';
 const DM_NICE={chat:'Chat',email:'E-mail',alt:'Alteração',venda:'Venda HBO Max',entrega:'Entrega comercial'};
 const DM_MONTHS=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const DM_MON=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DM_WD=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
 const DM_PALETTE=['#e4572e','#17a398','#d9a400','#5e9e2f','#2e86ab','#b23a7a','#f18f01','#6a4c93','#c73e1d','#1b998b','#4d7fd0','#8f6b3a','#d1495b','#00798c','#7b9e00','#9c6ade'];
-const dmState={month:'',designer:'',showEmpty:false,year:'',emailRequested:false,prevTitle:null};
+const dmState={month:'',designer:'',year:'',emailRequested:false,prevTitle:null,adj:null,msg:''};
 const dmTitleCase=s=>s.charAt(0)+s.slice(1).toLowerCase();
 const dmNum=n=>n?insNumber(n):'';
 function dmDesigner(n){const t=String(n??'').trim().toUpperCase();return t?String(reportDesignerName(t)):''}
@@ -1745,36 +1761,119 @@ function dmColorMap(){
 }
 function dmColor(cat,map){return cat===CAT_NONE?'#8297a5':(map.get(cat)||(()=>{const c=categoryColor(cat);if(c!=='#8297a5')return c;let h=0;for(const ch of cat)h=(h*31+ch.charCodeAt(0))>>>0;return DM_PALETTE[h%DM_PALETTE.length]})())}
 // period: 'AAAA-MM' (columns = days) or 'AAAA' (columns = months).
-function dmBuild(period,showEmpty=dmState.showEmpty){
+// ---- manual adjustments (per browser): key 'AAAA-MM|catKey|kind|day' -> {n, cat}. Never touches log or e-mail records.
+const DM_ADJ_RE=/^(\d{4}-\d{2})\|([^|]{1,60})\|(chat|email|alt|venda)\|(\d{1,2})$/;
+function dmAdjSanitize(raw){
+ if(!raw||typeof raw!=='object'||raw.v!==1||!raw.cells||typeof raw.cells!=='object'||Array.isArray(raw.cells))throw Error('invalid');
+ const cells={},ents=Object.entries(raw.cells);if(ents.length>20000)throw Error('invalid');
+ ents.forEach(([k,c])=>{const m=k.match(DM_ADJ_RE);if(!m||!c||typeof c!=='object'||!Number.isSafeInteger(c.n)||c.n<0||c.n>100000||typeof c.cat!=='string'||!c.cat.trim()||c.cat.length>60)throw Error('invalid');
+  const day=+m[4];if(day<1||day>dmDaysIn(m[1])||catKey(c.cat)!==m[2])throw Error('invalid');cells[k]={n:c.n,cat:catClean(c.cat)}});
+ return {v:1,cells};
+}
+function dmAdjLocal(){if(dmState.adj)return dmState.adj;try{dmState.adj=dmAdjSanitize(JSON.parse(localStorage.getItem(DM_ADJ_KEY)||'null'))}catch(_){dmState.adj={v:1,cells:{}}}return dmState.adj}
+function dmAdjSave(){try{localStorage.setItem(DM_ADJ_KEY,JSON.stringify(dmAdjLocal()));return true}catch(_){dmState.msg='O navegador não permitiu salvar os ajustes.';return false}}
+const dmAdjKey=(month,cat,kind,day)=>month+'|'+catKey(cat)+'|'+kind+'|'+Number(day);
+function dmAdjSetLocal(month,cat,kind,day,n){const a=dmAdjLocal(),k=dmAdjKey(month,cat,kind,day);if(n===null)delete a.cells[k];else a.cells[k]={n,cat:catName(cat)};return dmAdjSave()}
+// ---- shared adjustments (Apps Script 'demandAdjustmentsCapability'): the sheet is the source; localStorage is only the fallback.
+const dmShared={known:false,capable:false,loaded:false,failed:false,revision:null,cells:{},busy:false,pending:0,loadedAt:0,seq:0};
+function dmSharedMode(){return dmShared.capable&&dmShared.loaded}
+function dmAdj(){return dmSharedMode()?{v:1,cells:dmShared.cells}:dmAdjLocal()}
+function dmSharedCells(list){
+ const cells={};(Array.isArray(list)?list:[]).forEach(a=>{
+  if(!a||typeof a!=='object')return;const month=String(a.month||''),row=String(a.row||''),day=Number(a.day),value=Number(a.value),cat=catClean(a.category);
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!DM_ROW_KINDS.includes(row)||!Number.isInteger(day)||day<1||day>dmDaysIn(month)||!Number.isInteger(value)||value<0||value>9999||!cat||cat.length>60||/^[=+\-@]/.test(cat))return;
+  cells[dmAdjKey(month,cat,row,day)]={n:value,cat:catName(cat),by:typeof a.by==='string'?catClean(a.by).slice(0,40):'',at:typeof a.at==='string'&&Number.isFinite(Date.parse(a.at))?a.at:''}});
+ return cells;
+}
+function dmSharedAccept(res,force){
+ if(!res||res.ok===false||!Array.isArray(res.adjustments))throw Error(res?.error||'Resposta de ajustes inválida');
+ const changed=force||!dmShared.loaded||String(res.revision)!==String(dmShared.revision);
+ dmShared.cells=dmSharedCells(res.adjustments);dmShared.revision=res.revision??null;dmShared.loaded=true;dmShared.failed=false;dmShared.loadedAt=Date.now();
+ return changed;
+}
+function dmBy(){const q=typeof quick==='string'&&quick!=='todos'?quick:'',n=dmDesigner(q||(typeof sel==='string'?sel:''));return /^[=+\-@]/.test(n)?'':n.slice(0,40)}
+async function dmSharedLoad(force=false){
+ if(!dmShared.capable||dmShared.busy||dmShared.pending)return;dmShared.busy=true;
+ const seq=dmShared.seq;
+ try{const res=await api({action:'listDemandAdjustments'});if(dmShared.pending||seq!==dmShared.seq)return;if(dmSharedAccept(res,force)&&currentView==='demandas')renderDemandas()}
+ catch(e){const first=!dmShared.loaded;dmShared.failed=true;if(currentView==='demandas'){if(first)dmState.msg='';renderDemandas()}}
+ finally{dmShared.busy=false}
+}
+function dmAcceptServer(res){
+ const cap=res?.demandAdjustmentsCapability==='shared-v1',was=dmShared.capable;dmShared.known=true;dmShared.capable=cap;
+ if(!cap){dmShared.loaded=false;dmShared.cells={}}
+ if(currentView==='demandas'){if(cap&&!was)dmSharedLoad();else if(cap!==was)renderDemandas()}
+}
+async function dmSharedSend(body,okMsg,revert){
+ dmShared.pending++;dmShared.seq++;dmState.msg='Salvando…';renderDemandasMsg();
+ try{const res=await api({...body,by:dmBy()});dmSharedAccept(res,true);dmState.msg=okMsg;return true}
+ catch(e){revert?.();dmState.msg='Não salvo: '+erroLegivel(e);toast('Não foi possível salvar o ajuste: '+erroLegivel(e));return false}
+ finally{dmShared.pending--;if(currentView==='demandas')renderDemandas()}
+}
+function dmAdjSet(month,cat,kind,day,n){
+ if(!dmSharedMode())return dmAdjSetLocal(month,cat,kind,day,n);
+ const k=dmAdjKey(month,cat,kind,day),prev=dmShared.cells[k];
+ if(n===null)delete dmShared.cells[k];else dmShared.cells[k]={n,cat:catName(cat),by:dmBy(),at:new Date().toISOString()};
+ dmSharedSend({action:'setDemandAdjustment',adjustment:{month,category:catName(cat),row:kind,day:Number(day),value:n===null?null:n}},n===null?'Voltou ao automático — salvo para todos.':'Salvo para todos.',()=>{if(prev)dmShared.cells[k]=prev;else delete dmShared.cells[k]});
+ return true;
+}
+function dmCellsToList(cells){return Object.entries(cells).map(([k,c])=>{const m=k.match(DM_ADJ_RE);return m?{month:m[1],category:c.cat,row:m[3],day:+m[4],value:Math.min(9999,c.n)}:null}).filter(Boolean)}
+async function dmMigrate(){
+ const local=dmAdjLocal(),list=dmCellsToList(local.cells);if(!list.length||!dmSharedMode())return;
+ const ok=await dmSharedSend({action:'importDemandAdjustments',adjustments:list},list.length+' ajuste(s) enviados — agora aparecem para todos.');
+ if(ok){try{localStorage.removeItem(DM_ADJ_KEY)}catch(_){}dmState.adj={v:1,cells:{}};renderDemandas()}
+}
+function dmMigrateDiscard(){const n=Object.keys(dmAdjLocal().cells).length;if(!n||!confirm('Descartar os '+n+' ajustes guardados só neste navegador? Os ajustes compartilhados não mudam.'))return;try{localStorage.removeItem(DM_ADJ_KEY)}catch(_){}dmState.adj={v:1,cells:{}};dmState.msg='Ajustes locais descartados.';renderDemandas()}
+function dmModeNote(){
+ if(dmSharedMode())return {cls:'dm-share-ok',html:'<b>Ajustes salvos na planilha — aparecem para todos.</b>'+(dmShared.failed?' Última atualização falhou; mostrando os dados mais recentes recebidos.':'')};
+ if(dmShared.capable&&dmShared.failed)return {cls:'dm-warn',html:'<b>Ajustes compartilhados indisponíveis no momento</b> (falha de rede). Mostrando e salvando os ajustes só neste navegador.'};
+ if(dmShared.capable)return {cls:'',html:'Carregando ajustes compartilhados…'};
+ return {cls:'dm-warn',html:'<b>Ajustes só neste navegador — atualize o Apps Script para compartilhar.</b>'};
+}
+function dmAdjCount(period){return Object.keys(dmAdj().cells).filter(k=>k.startsWith(period)).length}
+function dmOfficial(){const l=categoryList();return [...CAT_DEFAULTS.map(catName),...l.filter(c=>c.source==='added'&&!c.hidden).map(c=>c.name)]}
+// period: 'AAAA-MM' (columns = days) or 'AAAA' (columns = months). Manual adjustments apply only without a responsável filter.
+function dmBuild(period){
  const isYear=period.length===4,cols=isYear?12:dmDaysIn(period),blank=()=>Object.fromEntries(DM_KINDS.map(k=>[k,Array(cols).fill(0)]));
- const data=new Map(),totals=blank(),caiu={chat:0,email:0},prefix=period+'-';
+ const daily=new Map(),caiu={chat:0,email:0},prefix=period+'-',dkey=(cat,kind,key)=>cat+'\u0001'+kind+'\u0001'+key;
  for(const e of dmEvents()){
-  if(!e.key.startsWith(prefix))continue;const i=Number(isYear?e.key.slice(5,7):e.key.slice(8,10))-1;if(!(i>=0&&i<cols))continue;
+  if(!e.key.startsWith(prefix))continue;
   if(e.kind==='caiu_chat'){caiu.chat+=e.n;continue}if(e.kind==='caiu_email'){caiu.email+=e.n;continue}
-  if(!data.has(e.cat))data.set(e.cat,blank());data.get(e.cat)[e.kind][i]+=e.n;totals[e.kind][i]+=e.n;
+  const k=dkey(e.cat,e.kind,e.key);daily.set(k,(daily.get(k)||0)+e.n);
  }
+ const edits=new Map(),applied=!dmState.designer;
+ if(applied)Object.entries(dmAdj().cells).forEach(([k,c])=>{const m=k.match(DM_ADJ_RE);if(!m||!(m[1]+'-').startsWith(prefix)&&!m[1].startsWith(period))return;if(isYear?m[1].slice(0,4)!==period:m[1]!==period)return;
+  const cat=catName(c.cat),key=m[1]+'-'+pad(+m[4]),dk=dkey(cat,m[3],key),auto=daily.get(dk)||0;daily.set(dk,c.n);edits.set(cat+'|'+m[3]+'|'+(isYear?Number(m[1].slice(5,7))-1:+m[4]-1)+(isYear?'|'+m[4]:''),{auto,n:c.n,by:c.by||'',at:c.at||''})});
+ const data=new Map(),totals=blank();
+ daily.forEach((n,k)=>{const [cat,kind,key]=k.split('\u0001'),i=Number(isYear?key.slice(5,7):key.slice(8,10))-1;if(!(i>=0&&i<cols)||!n)return;if(!data.has(cat))data.set(cat,blank());data.get(cat)[kind][i]+=n;totals[kind][i]+=n});
  const colors=dmColorMap(),order=[],seen=new Set(),add=name=>{if(seen.has(name))return;seen.add(name);order.push(name)};
- categoryList().forEach(c=>{if(data.has(c.name)||(showEmpty&&!c.hidden))add(c.name)});[...data.keys()].filter(k=>k!==CAT_NONE).forEach(add);if(data.has(CAT_NONE))add(CAT_NONE);
- const rows=order.map(cat=>({cat,color:dmColor(cat,colors),vals:data.get(cat)||blank()}));
+ const has=cat=>data.has(cat)&&DM_ROW_KINDS.some(k=>data.get(cat)[k].some(v=>v));
+ dmOfficial().forEach(add);categoryList().forEach(c=>{if(has(c.name))add(c.name)});[...data.keys()].filter(k=>k!==CAT_NONE&&has(k)).forEach(add);if(has(CAT_NONE))add(CAT_NONE);
+ const rows=order.map(cat=>({cat,color:dmColor(cat,colors),vals:data.get(cat)||blank(),official:seen.has(cat)&&dmOfficial().includes(cat)}));
  const labels=isYear?DM_MON.slice():Array.from({length:cols},(_,i)=>String(i+1)),sub=isYear?null:labels.map((_,i)=>dmWeekday(period,i+1));
  const sum=a=>a.reduce((t,v)=>t+v,0),kpi=Object.fromEntries(DM_KINDS.map(k=>[k,sum(totals[k])]));
  const general=totals.chat.map((v,i)=>v+totals.email[i]);
- return {period,isYear,cols,labels,sub,rows,totals,general,kpi,caiu,sum};
+ const editCount=applied?dmAdjCount(period):0;
+ return {period,isYear,cols,labels,sub,rows,totals,general,kpi,caiu,sum,edits,editCount,editable:applied&&!isYear};
 }
 function dmMonthTitle(month){const [y,m]=month.split('-');return dmTitleCase(DM_MONTHS[Number(m)-1]||'')+'/'+y}
 function dmGridTitle(g){return 'ARTES '+(g.isYear?g.period:DM_MONTHS[Number(g.period.slice(5,7))-1])}
 function dmRowsFlat(g){
- const out=[];g.rows.forEach(r=>DM_KINDS.forEach(k=>out.push({label:r.cat.toUpperCase()+' '+DM_LABEL[k],vals:r.vals[k],kind:k,row:r})));
- const foot=DM_KINDS.map(k=>({label:'TOTAL '+DM_LABEL[k],vals:g.totals[k],kind:k,foot:true}));foot.push({label:'TOTAL GERAL',vals:g.general,kind:'geral',foot:true});
+ const out=[];g.rows.forEach(r=>DM_ROW_KINDS.forEach(k=>out.push({label:r.cat.toUpperCase()+' '+DM_LABEL[k],vals:r.vals[k],kind:k,row:r})));
+ const foot=DM_ROW_KINDS.map(k=>({label:'TOTAL '+DM_LABEL[k],vals:g.totals[k],kind:k,foot:true}));foot.push({label:'ENTREGA COMERCIAL',vals:g.totals.entrega,kind:'entrega',foot:true});foot.push({label:'TOTAL GERAL',vals:g.general,kind:'geral',foot:true});
  return {body:out,foot};
 }
-function dmGridHtml(g,idp){
- const sum=g.sum,head='<tr><th scope="col" class="dm-corner">'+esc(dmGridTitle(g))+'</th>'+g.labels.map((l,i)=>{const we=g.sub&&(g.sub[i]==='SÁB'||g.sub[i]==='DOM');return '<th scope="col" class="dm-col'+(we?' dm-we':'')+'"><span>'+esc(l)+'</span>'+(g.sub?'<small>'+esc(g.sub[i])+'</small>':'')+'</th>'}).join('')+'<th scope="col" class="dm-total">TOTAL</th></tr>';
- const cells=(vals)=>vals.map((v,i)=>{const we=g.sub&&(g.sub[i]==='SÁB'||g.sub[i]==='DOM');return '<td'+(we?' class="dm-we"':'')+'>'+dmNum(v)+'</td>'}).join('')+'<td class="dm-total">'+dmNum(sum(vals))+'</td>';
- const body=g.rows.map(r=>'<tbody class="dm-block" style="--dm-c:'+esc(r.color)+'">'+DM_KINDS.map(k=>'<tr class="dm-k-'+k+'"><th scope="row"><i class="dm-dot" aria-hidden="true"></i>'+esc(r.cat.toUpperCase()+' '+DM_LABEL[k])+'</th>'+cells(r.vals[k])+'</tr>').join('')+'</tbody>').join('');
+function dmGridHtml(g,idp,interactive=false){
+ const sum=g.sum,we=i=>g.sub&&(g.sub[i]==='SÁB'||g.sub[i]==='DOM'),head='<tr><th scope="col" class="dm-corner">'+esc(dmGridTitle(g))+'</th>'+g.labels.map((l,i)=>'<th scope="col" class="dm-col'+(we(i)?' dm-we':'')+'"><span>'+esc(l)+'</span>'+(g.sub?'<small>'+esc(g.sub[i])+'</small>':'')+'</th>').join('')+'<th scope="col" class="dm-total">TOTAL</th></tr>';
+ const cells=(vals,row,kind)=>vals.map((v,i)=>{
+  const ed=row?(g.isYear?[...g.edits.keys()].some(k=>k.startsWith(row.cat+'|'+kind+'|'+i+'|')):g.edits.get(row.cat+'|'+kind+'|'+i)):null,cls=(we(i)?'dm-we ':'')+(ed?'dm-edited':'');
+  const tip=ed?(g.isYear?'Inclui ajuste manual':'Automático: '+ed.auto+(ed.at||ed.by?' · ajustado'+(ed.by?' por '+ed.by:'')+(ed.at?' em '+odDM(ed.at):''):'')):'';
+  if(interactive&&g.editable&&row){const lbl=row.cat+' '+DM_LABEL[kind]+', dia '+(i+1)+': '+(v||0)+(ed?' (ajustado; automático: '+ed.auto+')':' (automático)');return '<td class="'+cls.trim()+'"'+(tip?' title="'+esc(tip)+'"':'')+'><button type="button" class="dm-cell" data-action="dmEditCell" data-cat="'+esc(row.cat)+'" data-kind="'+kind+'" data-day="'+(i+1)+'" aria-label="'+esc(lbl)+'">'+dmNum(v)+'</button></td>'}
+  return '<td'+(cls.trim()?' class="'+cls.trim()+'"':'')+(tip?' title="'+esc(tip)+'"':'')+'>'+dmNum(v)+'</td>'}).join('')+'<td class="dm-total">'+dmNum(sum(vals))+'</td>';
+ const body=g.rows.map(r=>'<tbody class="dm-block'+(r.official?'':' dm-legacy')+'" style="--dm-c:'+esc(r.color)+'">'+DM_ROW_KINDS.map(k=>'<tr class="dm-k-'+k+'"><th scope="row"><i class="dm-dot" aria-hidden="true"></i>'+esc(r.cat.toUpperCase()+' '+DM_LABEL[k])+(r.official?'':' <small class="dm-legacy-tag">antiga</small>')+'</th>'+cells(r.vals[k],r,k)+'</tr>').join('')+'</tbody>').join('');
  const foot='<tbody class="dm-foot">'+dmRowsFlat(g).foot.map(f=>'<tr class="dm-k-'+f.kind+'"><th scope="row">'+esc(f.label)+'</th>'+cells(f.vals)+'</tr>').join('')+'</tbody>';
  const cols='<colgroup><col class="dm-c-label">'+g.labels.map(()=>'<col>').join('')+'<col class="dm-c-total"></colgroup>';
- return '<table class="dm-table'+(g.isYear?' dm-year':'')+'" id="'+idp+'Table"><caption class="sr-only">'+esc(dmGridTitle(g))+' — cinco linhas por categoria e totais por '+(g.isYear?'mês':'dia')+'</caption>'+cols+'<thead>'+head+'</thead>'+(g.rows.length?body:'<tbody><tr><td class="dm-empty" colspan="'+(g.cols+2)+'">Nenhuma arte registrada neste período.</td></tr></tbody>')+foot+'</table>';
+ return '<table class="dm-table'+(g.isYear?' dm-year':'')+(interactive&&g.editable?' dm-editable':'')+'" id="'+idp+'Table"><caption class="sr-only">'+esc(dmGridTitle(g))+' — quatro linhas por categoria (chat, e-mail, alteração, venda HBO Max) e totais por '+(g.isYear?'mês':'dia')+'</caption>'+cols+'<thead>'+head+'</thead>'+body+foot+'</table>';
 }
 function dmStep(max){const raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(Math.max(raw,1))));return [1,2,5,10].map(f=>f*mag).find(s=>s>=raw)||mag*10}
 function dmStackSvg(o){
@@ -1785,11 +1884,13 @@ function dmStackSvg(o){
   s+='<g><title>'+esc(o.long[i]+': '+c+' chat, '+e+' e-mail, total '+(c+e))+'</title>'+(c?'<rect class="dm-b-chat" x="'+x+'" y="'+y(c)+'" width="'+bw+'" height="'+(y(0)-y(c)).toFixed(1)+'"/>':'')+(e?'<rect class="dm-b-email" x="'+x+'" y="'+y(c+e)+'" width="'+bw+'" height="'+(y(c)-y(c+e)).toFixed(1)+'"/>':'')+(c+e?'<text class="dm-val" x="'+cx+'" y="'+(y(c+e)-4)+'" text-anchor="middle">'+(c+e)+'</text>':'')+'<text class="dm-ax" x="'+cx+'" y="'+(top+ch+13)+'" text-anchor="middle">'+esc(l)+'</text>'+(o.sub?'<text class="dm-ax dm-ax-sub" x="'+cx+'" y="'+(top+ch+25)+'" text-anchor="middle">'+esc(o.sub[i].slice(0,3))+'</text>':'')+'</g>'});
  return '<figure class="dm-figure"><svg class="dm-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+o.id+'T '+o.id+'D"><title id="'+o.id+'T">'+esc(o.title)+'</title><desc id="'+o.id+'D">'+esc(o.desc)+'</desc>'+s+'</svg><figcaption class="dm-legend"><span><i class="dm-sw dm-sw-chat"></i>Chat (log)</span><span><i class="dm-sw dm-sw-email"></i>E-mail</span></figcaption></figure>';
 }
-function dmHBarSvg(id,title,entries){
- if(!entries.length)return '<p class="muted dm-empty-chart">Sem artes neste período.</p>';
- const rowH=24,label=170,area=330,W=label+area+56,H=entries.length*rowH+6,max=Math.max(1,...entries.map(e=>e[1]));
- const s=entries.map(([name,v,color],i)=>{const w=+(v/max*area).toFixed(1),y=i*rowH+4;return '<g><title>'+esc(name+': '+v+' artes')+'</title><text class="dm-lbl" x="'+(label-8)+'" y="'+(y+13)+'" text-anchor="end">'+esc(name.length>26?name.slice(0,25)+'…':name)+'</text><rect class="dm-track" x="'+label+'" y="'+(y+3)+'" width="'+area+'" height="14" rx="3"/><rect x="'+label+'" y="'+(y+3)+'" width="'+Math.max(w,1)+'" height="14" rx="3" style="fill:'+esc(color)+'"/><text class="dm-val" x="'+(label+w+6)+'" y="'+(y+14)+'">'+v+'</text></g>'}).join('');
- return '<figure class="dm-figure"><svg class="dm-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+id+'T"><title id="'+id+'T">'+esc(title)+'</title>'+s+'</svg></figure>';
+// Grouped horizontal bars: one group per category, four bars (chat, e-mail, alteração, venda HBO Max); zero categories included.
+function dmCatGroupSvg(id,title,g,wide=false){
+ const cats=g.rows,barH=6,gap=1,groupH=DM_ROW_KINDS.length*(barH+gap)+9,label=168,area=wide?880:360,W=label+area+44,H=cats.length*groupH+6;
+ const tot=r=>DM_ROW_KINDS.map(k=>g.sum(r.vals[k])),max=Math.max(1,...cats.flatMap(tot));
+ const s=cats.map((r,ci)=>{const y0=ci*groupH+4,t=tot(r);return '<g><title>'+esc(r.cat+': '+DM_ROW_KINDS.map((k,i)=>DM_NICE[k]+' '+t[i]).join(', '))+'</title><rect class="dm-cg-band" x="0" y="'+(y0-3)+'" width="'+W+'" height="'+(groupH-2)+'"/><rect x="'+(label-4)+'" y="'+y0+'" width="3" height="'+(groupH-9)+'" style="fill:'+esc(r.color)+'"/><text class="dm-lbl" x="'+(label-10)+'" y="'+(y0+groupH/2-1)+'" text-anchor="end">'+esc(r.cat.length>24?r.cat.slice(0,23)+'…':r.cat)+'</text>'+
+  DM_ROW_KINDS.map((k,i)=>{const y=y0+i*(barH+gap),w=+(t[i]/max*area).toFixed(1);return '<rect class="dm-track-soft" x="'+label+'" y="'+y+'" width="'+area+'" height="'+barH+'"/>'+(t[i]?'<rect class="dm-b-'+k+'" x="'+label+'" y="'+y+'" width="'+Math.max(w,1.5)+'" height="'+barH+'"/><text class="dm-val dm-val-sm" x="'+(label+w+4)+'" y="'+(y+barH-.5)+'">'+t[i]+'</text>':'')}).join('')+'</g>'}).join('');
+ return '<figure class="dm-figure"><svg class="dm-svg dm-catg" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+id+'T '+id+'D"><title id="'+id+'T">'+esc(title)+'</title><desc id="'+id+'D">'+esc('Para cada categoria, barras de chat, e-mail, alteração e venda HBO Max'+(g.editCount?'; inclui ajustes manuais':'')+'.')+'</desc>'+s+'</svg><figcaption class="dm-legend">'+DM_ROW_KINDS.map(k=>'<span><i class="dm-sw dm-sw-'+k+'"></i>'+esc(DM_NICE[k])+'</span>').join('')+'</figcaption></figure>';
 }
 function dmCompSvg(id,title,k){
  const total=DM_KINDS.reduce((t,x)=>t+k[x],0),W=600,H=34;let x=0,s='';
@@ -1797,7 +1898,6 @@ function dmCompSvg(id,title,k){
  else s='<rect class="dm-track" x="0" y="4" width="'+W+'" height="26"/>';
  return '<figure class="dm-figure"><svg class="dm-svg dm-comp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-labelledby="'+id+'T"><title id="'+id+'T">'+esc(title)+'</title>'+s+'</svg><figcaption class="dm-legend">'+DM_KINDS.map(kind=>'<span><i class="dm-sw dm-sw-'+kind+'"></i>'+esc(DM_NICE[kind])+' <b>'+insNumber(k[kind])+'</b>'+(total?' ('+Math.round(k[kind]/total*100)+'%)':'')+'</span>').join('')+'</figcaption></figure>';
 }
-function dmCatEntries(g){return g.rows.map(r=>[r.cat,g.sum(r.vals.chat)+g.sum(r.vals.email),r.color]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))}
 function dmBusiest(g){let best=-1,i=-1;g.general.forEach((v,j)=>{if(v>best){best=v;i=j}});return best>0?{i,v:best}:null}
 function dmKpis(g){
  const k=g.kpi,b=dmBusiest(g),period=g.isYear?'no ano':'no mês';
@@ -1805,7 +1905,7 @@ function dmKpis(g){
  const m=(label,value,note,cls='')=>'<article class="box ins-metric dm-kpi'+cls+'"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong><span>'+esc(note)+'</span></article>';
  return m('Total de artes',insNumber(k.chat+k.email),'Chat + e-mail '+period)+m('Chat',insNumber(k.chat),'Pedidos do log')+m('E-mail',insNumber(k.email),dmEmailReady()?'Artes entregues por e-mail':'Dados de e-mail indisponíveis')+m('Alterações',insNumber(k.alt),'Correções e ajustes')+m('Venda HBO Max',insNumber(k.venda),'Tarja YouTube / HBO Max')+m('Entrega comercial',insNumber(k.entrega),'Marcadas como comerciais')+m(g.isYear?'Mês mais movimentado':'Dia mais movimentado',busy,b?insNumber(b.v)+' artes':'Sem registros')+m('Caiu (não contado)',insNumber(g.caiu.chat+g.caiu.email),insNumber(g.caiu.chat)+' chat · '+insNumber(g.caiu.email)+' e-mail',' dm-kpi-muted');
 }
-function dmCriteriaHtml(){return '<p><b>CHAT</b>: artes dos pedidos do log (carrossel conta cada arte) no dia operacional, com corte às 01h; pedidos que caíram (cancelados) não entram e aparecem à parte em “Caiu”.</p><p><b>E-MAIL</b>: artes entregues pelo e-mail no dia operacional da entrega (horário de Brasília, corte às 01h); pedidos cancelados não entram. Sem lista de entregas, usa a última entrega com a quantidade de artes informada (ou 1).</p><p><b>ALTERAÇÃO</b>: pedidos do log com o marcador de correção (conta as artes), mais cada ajuste do histórico na data do ajuste, mais as alterações informadas no e-mail, no dia da última entrega.</p><p><b>VENDA HBOMAX</b> e <b>ENTREGA</b>: artes com “Tarja YouTube / HBO Max” ou “Entrega comercial” (chat) e pedidos de e-mail marcados como HBO Max ou comercial.</p><p>Cada arte entra em uma única categoria: a primeira categoria editorial do pedido (nomes equivalentes unificados, como Efeméride = EFEMÉRIDES); sem categoria, vai para SEM CATEGORIA. TOTAL GERAL = chat + e-mail; alteração, venda e entrega são indicadores à parte e não somam no total. Os números não avaliam pessoas.</p>'}
+function dmCriteriaHtml(){return '<p>Cada categoria tem <b>quatro linhas</b>: CHAT, E-MAIL, ALTERAÇÃO e VENDA HBO MAX. As 11 categorias oficiais (e as adicionadas em Config.) aparecem sempre, mesmo zeradas; categorias antigas e SEM CATEGORIA aparecem depois, só quando têm dados.</p><p><b>CHAT</b>: artes dos pedidos do log (carrossel conta cada arte) no dia operacional, com corte às 01h; pedidos que caíram (cancelados) não entram e aparecem à parte em “Caiu”.</p><p><b>E-MAIL</b>: artes entregues pelo e-mail no dia operacional da entrega (horário de Brasília, corte às 01h); pedidos cancelados não entram. Sem lista de entregas, usa a última entrega com a quantidade de artes informada (ou 1).</p><p><b>ALTERAÇÃO</b>: pedidos do log com o marcador de correção (conta as artes), mais cada ajuste do histórico na data do ajuste, mais as alterações informadas no e-mail, no dia da última entrega.</p><p><b>VENDA HBO MAX</b>: artes com “Tarja YouTube / HBO Max” (chat) e pedidos de e-mail marcados como HBO Max. <b>ENTREGA COMERCIAL</b> não tem linha por categoria: aparece só como linha total no rodapé e no indicador (artes com “Entrega comercial” no chat ou pedidos de e-mail comerciais).</p><p><b>Ajustes manuais</b>: com “Todos os responsáveis”, qualquer célula categoria × linha × dia pode ser corrigida; o valor digitado substitui o automático em totais, gráficos e PDFs. Com o Apps Script atualizado, os ajustes ficam salvos na planilha e aparecem para todos (com quem ajustou e quando); em servidor antigo ou sem conexão, ficam só neste navegador. Exportar/Importar ajustes continua disponível. Os ajustes nunca alteram o log nem os dados de e-mail. Com filtro de responsável, a grade mostra só os valores automáticos.</p><p>Cada arte entra em uma única categoria: a primeira categoria editorial do pedido (nomes equivalentes unificados, como Efeméride = EFEMÉRIDES); sem categoria, vai para SEM CATEGORIA. TOTAL GERAL = chat + e-mail; alteração, venda e entrega comercial são indicadores à parte e não somam no total. Os números não avaliam pessoas.</p>'}
 function dmEmailNote(){
  if(emState.busy&&!emState.snapshot)return 'Carregando dados de e-mail…';
  if(!dmEmailReady())return 'Dados de e-mail indisponíveis no momento. Os números mostram apenas o CHAT (log).';
@@ -1823,7 +1923,6 @@ function dmRenderControls(){
  const html='<option value="">Todos os responsáveis</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');if($('dmDesigner').innerHTML!==html)$('dmDesigner').innerHTML=html;$('dmDesigner').value=dmState.designer;
  const years=dmYears();if(!dmState.year||!years.includes(dmState.year))dmState.year=dmState.month.slice(0,4);if(!years.includes(dmState.year))years.unshift(dmState.year);
  const yh=years.map(y=>'<option value="'+esc(y)+'">'+esc(y)+'</option>').join('');if($('dmYear').innerHTML!==yh)$('dmYear').innerHTML=yh;$('dmYear').value=dmState.year;
- $('dmShowEmpty').checked=dmState.showEmpty;
 }
 function renderDemandas(){
  if(!$('demandasView'))return;dmRenderControls();
@@ -1831,15 +1930,22 @@ function renderDemandas(){
  $('dmEmailNote').textContent=dmEmailNote();$('dmEmailNote').classList.toggle('dm-warn',!dmEmailReady()&&!emState.busy);
  $('dmKpis').innerHTML=dmKpis(g);
  $('dmDailyChart').innerHTML=dmStackSvg({id:'dmDaily',title:'Artes por dia — '+title,desc:'Barras empilhadas por dia operacional: chat (log) e e-mail.',labels:g.labels,sub:g.sub,long:g.labels.map((l,i)=>pad(l)+'/'+g.period.slice(5,7)+' '+g.sub[i]),chat:g.totals.chat,email:g.totals.email});
- $('dmCatChart').innerHTML=dmHBarSvg('dmCat','Artes por categoria — '+title,dmCatEntries(g));
+ $('dmCatChart').innerHTML=dmCatGroupSvg('dmCat','Artes por categoria — '+title,g);
  $('dmCompChart').innerHTML=dmCompSvg('dmComp','Composição — '+title,g.kpi);
  $('dmGridTitle').textContent=dmGridTitle(g)+(dmState.designer?' · '+dmState.designer:'');
- $('dmGrid').innerHTML=dmGridHtml(g,'dmScreen');
+ $('dmGrid').innerHTML=dmGridHtml(g,'dmScreen',true);
+ $('dmCriteria').innerHTML=dmCriteriaHtml();
+ const n=dmAdjCount(dmState.month);$('dmEditNote').innerHTML=dmState.designer?'<b>Somente leitura:</b> com filtro de responsável a grade mostra os valores automáticos (ajustes manuais não se aplicam).':'Clique numa célula (ou Enter) para ajustar o número; o valor digitado substitui o automático.'+(n?' <b>'+n+' '+(n===1?'ajuste manual':'ajustes manuais')+' neste mês.</b>':'');
+ $('dmEditNote').classList.toggle('dm-warn',!!dmState.designer);
+ const mode=dmModeNote();$('dmShareNote').innerHTML=mode.html;$('dmShareNote').className='dm-note dm-share '+mode.cls;
+ const nl=Object.keys(dmAdjLocal().cells).length,ban=$('dmMigrate');ban.hidden=!(dmSharedMode()&&nl);if(!ban.hidden)$('dmMigrateText').textContent='Há '+nl+' '+(nl===1?'ajuste':'ajustes')+' só neste navegador.';$('dmClearAdj').disabled=!n||!!dmState.designer;$('dmAdjMsg').textContent=dmState.msg;
+ if(dmState.refocus){const [c,k,d]=dmState.refocus;dmState.refocus=null;document.querySelector('#dmScreenTable .dm-cell[data-cat="'+CSS.escape(c)+'"][data-kind="'+k+'"][data-day="'+d+'"]')?.focus()}
  const od=typeof odDigest==='function'?odDigest():null,on=$('dmOpenNow');
  if(on){on.hidden=!od;if(od){const k=odKpi(),cut=odCutoff(od);on.innerHTML='<span>Em aberto agora: '+insNumber((od.total||0)+(od.after?.subtotal||0))+' artes (segundo o último e-mail: '+insNumber(od.total||0)+' até '+esc(cut?formatDateBR(cut).slice(0,5):'a data')+' · '+insNumber(od.after?.subtotal||0)+' depois)</span><button type="button" class="btn small" data-action="dmGoEmail">Ver demandas em aberto</button>'}}
 }
 function dmOpen(){
  if(!dmState.emailRequested&&!emState.snapshot&&!emState.busy){dmState.emailRequested=true;emLoad()}
+ if(dmShared.capable)dmSharedLoad();
  renderDemandas();
 }
 function dmTsv(g,sep){
@@ -1858,18 +1964,19 @@ function dmCover(title,sub){
  return '<header class="report-editorial dm-print-cover"><div class="report-brandline">'+(img?'<img src="'+esc(img.getAttribute('src'))+'" alt="TNT Sports">':'')+'<span>Log de Coberturas<br><small>Demandas · chat + e-mail</small></span></div><div class="report-headingline"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div><span>Gerado em '+esc(new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}))+'</span></div></header>';
 }
 function dmCatTable(g){
- const rows=g.rows.filter(r=>DM_KINDS.some(k=>g.sum(r.vals[k])));
- return '<table class="dm-cat-table"><thead><tr><th scope="col">Categoria</th>'+DM_KINDS.map(k=>'<th scope="col">'+esc(DM_LABEL[k])+'</th>').join('')+'<th scope="col">TOTAL (chat + e-mail)</th></tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr style="--dm-c:'+esc(r.color)+'"><th scope="row"><i class="dm-dot" aria-hidden="true"></i>'+esc(r.cat)+'</th>'+DM_KINDS.map(k=>'<td>'+dmNum(g.sum(r.vals[k]))+'</td>').join('')+'<td><b>'+dmNum(g.sum(r.vals.chat)+g.sum(r.vals.email))+'</b></td></tr>').join(''):'<tr><td colspan="7">Sem registros.</td></tr>')+'<tr class="dm-cat-total"><th scope="row">TOTAL</th>'+DM_KINDS.map(k=>'<td>'+dmNum(g.kpi[k])+'</td>').join('')+'<td><b>'+dmNum(g.kpi.chat+g.kpi.email)+'</b></td></tr></tbody></table>';
+ const rows=g.rows.filter(r=>r.official||DM_ROW_KINDS.some(k=>g.sum(r.vals[k])));
+ return '<table class="dm-cat-table"><thead><tr><th scope="col">Categoria</th>'+DM_ROW_KINDS.map(k=>'<th scope="col">'+esc(DM_LABEL[k])+'</th>').join('')+'<th scope="col">TOTAL (chat + e-mail)</th></tr></thead><tbody>'+rows.map(r=>'<tr style="--dm-c:'+esc(r.color)+'"><th scope="row"><i class="dm-dot" aria-hidden="true"></i>'+esc(r.cat)+'</th>'+DM_ROW_KINDS.map(k=>'<td>'+dmNum(g.sum(r.vals[k]))+'</td>').join('')+'<td><b>'+dmNum(g.sum(r.vals.chat)+g.sum(r.vals.email))+'</b></td></tr>').join('')+'<tr class="dm-cat-total"><th scope="row">TOTAL</th>'+DM_ROW_KINDS.map(k=>'<td>'+dmNum(g.kpi[k])+'</td>').join('')+'<td><b>'+dmNum(g.kpi.chat+g.kpi.email)+'</b></td></tr><tr class="dm-cat-total"><th scope="row">ENTREGA COMERCIAL</th><td colspan="5">'+insNumber(g.kpi.entrega)+'</td></tr></tbody></table>';
 }
 function dmPrintHtml(mode){
  const who=dmState.designer||'Todos os responsáveis',email=dmEmailReady()?'':'<p class="dm-print-note">Dados de e-mail indisponíveis no momento: os números mostram apenas o CHAT.</p>';
  if(mode==='year'){
-  const y=dmState.year,g=dmBuild(y,false);
-  return dmCover('Demandas • '+y,'Consolidado anual · '+who)+email+'<div class="dm-kpis dm-print-kpis">'+dmKpis(g)+'</div><div class="dm-print-two"><section class="dm-print-sec"><h3>Artes por mês — chat x e-mail</h3>'+dmStackSvg({id:'dmPY',slot:60,height:150,title:'Artes por mês — '+y,desc:'Barras empilhadas por mês: chat e e-mail.',labels:g.labels,long:DM_MONTHS.map(dmTitleCase),chat:g.totals.chat,email:g.totals.email})+'</section><section class="dm-print-sec"><h3>Artes por categoria</h3>'+dmHBarSvg('dmPYC','Artes por categoria — '+y,dmCatEntries(g))+'</section></div><section class="dm-print-sec dm-print-break"><h3>'+esc(dmGridTitle(g))+'</h3>'+dmGridHtml(g,'dmPrintY')+'</section><section class="dm-print-sec"><h3>Totais por categoria</h3>'+dmCatTable(g)+'</section><section class="dm-print-sec dm-print-criteria"><h3>Critérios</h3><p><b>Meses sem registros ficam em branco: a ausência de registros não garante que o histórico esteja completo</b> (o log e a automação de e-mail podem não cobrir todo o período).</p>'+dmCriteriaHtml()+'</section>';
+  const y=dmState.year,g=dmBuild(y);
+  return dmCover('Demandas • '+y,'Consolidado anual · '+who)+email+dmAdjNote(g)+'<div class="dm-kpis dm-print-kpis">'+dmKpis(g)+'</div><section class="dm-print-sec"><h3>Artes por mês — chat x e-mail</h3>'+dmStackSvg({id:'dmPY',slot:60,height:150,title:'Artes por mês — '+y,desc:'Barras empilhadas por mês: chat e e-mail.',labels:g.labels,long:DM_MONTHS.map(dmTitleCase),chat:g.totals.chat,email:g.totals.email})+'</section><section class="dm-print-sec dm-print-break dm-print-cat"><h3>Artes por categoria — chat, e-mail, alteração e venda HBO Max</h3>'+dmCatGroupSvg('dmPYC','Artes por categoria — '+y,g,true)+'</section><section class="dm-print-sec dm-print-break"><h3>'+esc(dmGridTitle(g))+'</h3>'+dmGridHtml(g,'dmPrintY')+'</section><section class="dm-print-sec"><h3>Totais por categoria</h3>'+dmCatTable(g)+'</section><section class="dm-print-sec dm-print-criteria"><h3>Critérios</h3><p><b>Meses sem registros ficam em branco: a ausência de registros não garante que o histórico esteja completo</b> (o log e a automação de e-mail podem não cobrir todo o período).</p>'+dmCriteriaHtml()+'</section>';
  }
- const g=dmBuild(dmState.month,false),t=dmMonthTitle(dmState.month);
- return dmCover('Demandas • '+t,'Relatório mensal · '+who)+email+'<div class="dm-kpis dm-print-kpis">'+dmKpis(g)+'</div><section class="dm-print-sec"><h3>Artes por dia — chat x e-mail</h3>'+dmStackSvg({id:'dmPM',height:130,title:'Artes por dia — '+t,desc:'Barras empilhadas por dia operacional: chat e e-mail.',labels:g.labels,sub:g.sub,long:g.labels.map((l,i)=>pad(l)+'/'+g.period.slice(5,7)+' '+g.sub[i]),chat:g.totals.chat,email:g.totals.email})+'</section><div class="dm-print-two"><section class="dm-print-sec"><h3>Artes por categoria</h3>'+dmHBarSvg('dmPMB','Artes por categoria — '+t,dmCatEntries(g))+'</section><section class="dm-print-sec"><h3>Composição</h3>'+dmCompSvg('dmPMC','Composição — '+t,g.kpi)+'</section></div><section class="dm-print-sec dm-print-break"><h3>'+esc(dmGridTitle(g))+'</h3>'+dmGridHtml(g,'dmPrintM')+'</section><section class="dm-print-sec"><h3>Totais por categoria</h3>'+dmCatTable(g)+'</section><section class="dm-print-sec dm-print-criteria"><h3>Critérios</h3>'+dmCriteriaHtml()+'</section>';
+ const g=dmBuild(dmState.month),t=dmMonthTitle(dmState.month);
+ return dmCover('Demandas • '+t,'Relatório mensal · '+who)+email+dmAdjNote(g)+'<div class="dm-kpis dm-print-kpis">'+dmKpis(g)+'</div><section class="dm-print-sec"><h3>Artes por dia — chat x e-mail</h3>'+dmStackSvg({id:'dmPM',height:130,title:'Artes por dia — '+t,desc:'Barras empilhadas por dia operacional: chat e e-mail.',labels:g.labels,sub:g.sub,long:g.labels.map((l,i)=>pad(l)+'/'+g.period.slice(5,7)+' '+g.sub[i]),chat:g.totals.chat,email:g.totals.email})+'</section><section class="dm-print-sec"><h3>Composição</h3>'+dmCompSvg('dmPMC','Composição — '+t,g.kpi)+'</section><section class="dm-print-sec dm-print-break dm-print-cat"><h3>Artes por categoria — chat, e-mail, alteração e venda HBO Max</h3>'+dmCatGroupSvg('dmPMB','Artes por categoria — '+t,g,true)+'</section><section class="dm-print-sec dm-print-break"><h3>'+esc(dmGridTitle(g))+'</h3>'+dmGridHtml(g,'dmPrintM')+'</section><section class="dm-print-sec"><h3>Totais por categoria</h3>'+dmCatTable(g)+'</section><section class="dm-print-sec dm-print-criteria"><h3>Critérios</h3>'+dmCriteriaHtml()+'</section>';
 }
+function dmAdjNote(g){return g.editCount?'<p class="dm-print-note dm-adj-note"><b>Inclui '+g.editCount+' '+(g.editCount===1?'ajuste manual':'ajustes manuais')+'</b> ('+(dmSharedMode()?'ajustes compartilhados salvos na planilha':'ajustes guardados só neste navegador')+'; substituem os valores automáticos; células ajustadas aparecem sublinhadas).</p>':''}
 function dmPreparePrint(mode){
  dmCleanupPrint();cleanupPrintMode();
  $('dmPrint').innerHTML=dmPrintHtml(mode);dmState.prevTitle=document.title;
@@ -1881,14 +1988,49 @@ function dmCleanupPrint(){
  if(!document.body.classList.contains('print-demandas'))return;
  document.body.classList.remove('print-demandas','print-od');$('dmPrint').innerHTML='';if(dmState.prevTitle!==null)document.title=dmState.prevTitle;dmState.prevTitle=null;
 }
-function dmAction(a){
+function dmEditCell(btn){
+ if(dmState.designer)return;const td=btn.closest('td'),{cat,kind,day}=btn.dataset,k=dmAdjKey(dmState.month,cat,kind,day),has=Object.hasOwn(dmAdj().cells,k);
+ const cur=btn.textContent.trim().replace(/\./g,'')||'0',ed=document.createElement('span');ed.className='dm-cell-editor';
+ ed.innerHTML='<input type="number" class="dm-cell-input" min="0" max="9999" step="1" inputmode="numeric" value="'+esc(cur)+'" aria-label="'+esc(btn.getAttribute('aria-label')+' — novo valor (Enter confirma, Esc cancela)')+'">'+(has?'<button type="button" class="dm-cell-auto" data-action="dmCellAuto" data-cat="'+esc(cat)+'" data-kind="'+kind+'" data-day="'+day+'" title="Voltar ao automático">Automático</button>':'');
+ td.replaceChildren(ed);const input=ed.querySelector('input');input.focus();input.select();let done=false;
+ const finish=commit=>{if(done||!ed.isConnected)return;done=true;dmState.refocus=[cat,kind,day];
+  if(commit){const v=input.value.trim();if(v!==''&&!/^\d+$/.test(v)){dmState.msg='Use um número inteiro maior ou igual a zero.';done=false;input.setAttribute('aria-invalid','true');input.focus();return renderDemandasMsg()}
+   if(v!==cur||!has&&v!==''&&v!==cur){const n=v===''?null:Math.min(9999,parseInt(v,10));dmAdjSet(dmState.month,cat,kind,day,n);if(!dmSharedMode())dmState.msg=n===null?'Célula voltou ao automático.':'Ajuste salvo neste navegador.'}}
+  renderDemandas()};
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}});
+ ed.addEventListener('focusout',e=>{if(!ed.contains(e.relatedTarget))setTimeout(()=>finish(true),0)});
+}
+function renderDemandasMsg(){const m=$('dmAdjMsg');if(m)m.textContent=dmState.msg}
+function dmCellAuto(btn){const {cat,kind,day}=btn.dataset;if(!dmSharedMode())dmState.msg='Célula voltou ao automático.';dmAdjSet(dmState.month,cat,kind,day,null);dmState.refocus=[cat,kind,day];renderDemandas()}
+function dmClearMonth(){const n=dmAdjCount(dmState.month);if(!n||!confirm('Limpar os '+n+' ajustes manuais de '+dmMonthTitle(dmState.month)+(dmSharedMode()?' para todos':'')+'? Os valores automáticos voltam.'))return;
+ if(dmSharedMode())return dmSharedSend({action:'clearDemandAdjustments',month:dmState.month},'Ajustes do mês removidos para todos.');
+ const a=dmAdjLocal();Object.keys(a.cells).filter(k=>k.startsWith(dmState.month+'|')).forEach(k=>delete a.cells[k]);dmAdjSave();dmState.msg='Ajustes do mês removidos.';renderDemandas()}
+function dmAdjExport(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...dmAdj(),exportedAt:new Date().toISOString()},null,1)],{type:'application/json'}));a.download='demandas-ajustes-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function dmAdjImport(file){
+ if(!file)return;try{if(file.size>3000000)throw Error('size');const data=dmAdjSanitize(JSON.parse(await file.text()));if(dmSharedMode()){$('dmAdjImport').value='';const list=dmCellsToList(data.cells);if(list.length)await dmSharedSend({action:'importDemandAdjustments',adjustments:list},'Ajustes importados para todos: '+list.length+'.');return}dmState.adj=data;dmAdjSave();dmState.msg='Ajustes importados: '+Object.keys(data.cells).length+'.'}
+ catch(_){dmState.msg='Arquivo inválido: nenhum ajuste foi alterado.'}
+ $('dmAdjImport').value='';renderDemandas();
+}
+function dmGridKeys(e){
+ const b=e.target.closest?.('.dm-cell');if(!b||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ const td=b.closest('td'),tr=td.parentElement,ci=[...tr.children].indexOf(td);let t=null;
+ if(e.key==='ArrowLeft')t=td.previousElementSibling;else if(e.key==='ArrowRight')t=td.nextElementSibling;
+ else{const rows=[...document.querySelectorAll('#dmScreenTable tr')],ri=rows.indexOf(tr),nr=rows[ri+(e.key==='ArrowUp'?-1:1)];t=nr?.children[ci]}
+ const nb=t?.querySelector('.dm-cell');if(nb){e.preventDefault();nb.focus()}
+}
+function dmAction(a,el){
  if(a==='dmPrintMonth')dmPrint('month');else if(a==='dmPrintYear')dmPrint('year');else if(a==='dmCopy')dmCopy();else if(a==='dmCsv')dmCsv();else if(a==='dmGoEmail')show('email');
+ else if(a==='dmEditCell')dmEditCell(el);else if(a==='dmCellAuto')dmCellAuto(el);else if(a==='dmClearAdj')dmClearMonth();else if(a==='dmAdjExport')dmAdjExport();else if(a==='dmMigrate')dmMigrate();else if(a==='dmMigrateDiscard')dmMigrateDiscard();else if(a==='dmAdjRefresh'){dmState.msg='';dmShared.capable?dmSharedLoad(true):renderDemandas()}
 }
 function initDemandas(){
  dmState.month=dmCurrentMonth();dmState.year=dmState.month.slice(0,4);
- $('dmMonth').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){dmState.month=e.target.value;dmState.year=dmState.month.slice(0,4)}renderDemandas()});
- $('dmDesigner').addEventListener('change',e=>{dmState.designer=e.target.value;renderDemandas()});
- $('dmShowEmpty').addEventListener('change',e=>{dmState.showEmpty=e.target.checked;renderDemandas()});
+ $('dmMonth').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){dmState.month=e.target.value;dmState.year=dmState.month.slice(0,4)}dmState.msg='';renderDemandas()});
+ $('dmDesigner').addEventListener('change',e=>{dmState.designer=e.target.value;dmState.msg='';renderDemandas()});
+ $('dmAdjImport').addEventListener('change',e=>dmAdjImport(e.target.files[0]));
+ setInterval(()=>{if(currentView==='demandas'&&!document.hidden&&dmShared.capable)dmSharedLoad()},60000);
+ $('refresh')?.addEventListener('click',()=>{if(dmShared.capable)dmSharedLoad(true)});
+ $('dmGrid').addEventListener('keydown',dmGridKeys);
+ $('dmGrid').addEventListener('pointerdown',e=>{if(e.target.closest('.dm-cell-auto'))e.preventDefault()});
  $('dmYear').addEventListener('change',e=>{dmState.year=e.target.value});
  $('catAddForm').addEventListener('submit',e=>{e.preventDefault();if(catAdd($('catAddInput').value)===true)$('catAddInput').value=''});
  window.addEventListener('afterprint',dmCleanupPrint);
@@ -2349,7 +2491,7 @@ document.addEventListener('click',event=>{
     else if(a==='toggleNewCategory')toggleNewCategory(el);
     else if(a==='catToggleHidden')catToggleHidden(el.dataset.catKey);
     else if(a==='catRemove')catRemove(el.dataset.catKey);
-    else if(a.startsWith('dm'))dmAction(a);
+    else if(a.startsWith('dm'))dmAction(a,el);
     else if(a.startsWith('od'))odAction(a,el);
     else if(a==='printDailyReport'){event.stopPropagation();window.printDailyReport(el.dataset.date)}
     else if(a==='toggleType')window.toggleType(id,el.dataset.mark);
