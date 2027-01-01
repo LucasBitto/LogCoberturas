@@ -1,8 +1,8 @@
 {
  "version": 2,
  "enabled": true,
- "generatedAt": "2027-01-01T13:37:25Z",
- "lastSuccessfulSync": "2027-01-01T13:37:25Z",
+ "generatedAt": "2027-01-01T14:12:53Z",
+ "lastSuccessfulSync": "2027-01-01T14:12:53Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -3800,5 +3800,6 @@
    "hbomax": false,
    "commercial": false
   }
- ]
+ ],
+ "openDigest": null
 }
