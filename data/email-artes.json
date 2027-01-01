@@ -1,8 +1,8 @@
 {
  "version": 2,
  "enabled": true,
- "generatedAt": "2027-01-01T14:12:53Z",
- "lastSuccessfulSync": "2027-01-01T14:12:53Z",
+ "generatedAt": "2027-01-01T14:15:19Z",
+ "lastSuccessfulSync": "2027-01-01T14:15:19Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -3801,5 +3801,252 @@
    "commercial": false
   }
  ],
- "openDigest": null
+ "openDigest": {
+  "intro": "Seguem os pedidos de arte em aberto até domingo (03/01), conferidos thread por thread nos e-mails dos últimos 30 dias. Cada tela de carrossel conta como uma arte.",
+  "sections": [
+   {
+    "nucleo": "FUTBR",
+    "rows": [],
+    "subtotal": 0
+   },
+   {
+    "nucleo": "MFM / Promoção",
+    "rows": [
+     {
+      "title": "RE: Pedido Carrossel 2026 / 7 Six Seven",
+      "requester": "Winnie Bakr, 21/12; repassado ao mailing em 31/12",
+      "nucleo": "MFM / Promoção",
+      "deadline": "31/12 (manhã) — VENCIDO",
+      "overdue": true,
+      "warning": true,
+      "arts": 1,
+      "details": "1 arte: reel com as artes do carrossel animadas. O carrossel saiu em 01/01 (Michael), que avisou: “Não conseguimos tocar o reel para hoje, pelo quadro reduzido. Mas tá no radar para o fim de semana.” ⚠ Era para a virada do ano, que já passou; vale confirmar com a Winnie se ainda interessa.",
+      "key": "8cf01c71b47985b3"
+     }
+    ],
+    "subtotal": 1
+   },
+   {
+    "nucleo": "YouTube / Thumbs",
+    "rows": [],
+    "subtotal": 0
+   },
+   {
+    "nucleo": "Efemérides",
+    "rows": [],
+    "subtotal": 0
+   }
+  ],
+  "total": 1,
+  "totalLabel": "TOTAL GERAL: 1 arte em aberto até domingo (03/01)",
+  "after": {
+   "nucleo": "Depois de domingo (03/01)",
+   "rows": [
+    {
+     "title": "ARTES PRÉ - FIFA THE BEST 2026",
+     "requester": "Andrey Barbosa, 29/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "04/01 (P1) e 08/01 (P2)",
+     "overdue": false,
+     "warning": false,
+     "arts": 14,
+     "details": "14 artes: P1 (7) – Kane, Yamal, Mbappé, Messi indicado/fora, CR7 indicado/fora; P2 (7) – “Quem é o favorito”, Vini indicado/fora, Raphinha indicado/fora, indicados (masc.) e indicadas (fem.).",
+     "key": "b604d193babb4b5d"
+    },
+    {
+     "title": "PEDIDO COMPETIÇÕES 2027",
+     "requester": "Eric de Carvalho, 28/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "04/01 e 05/01",
+     "overdue": false,
+     "warning": false,
+     "arts": 9,
+     "details": "9 artes: “Caminhando com as taças” (04/01); calendário 2027, “Ano dos sonhos”, carrossel “Casa das competições” (5 telas) e “A emoção vai morar na TNT” (05/01).",
+     "key": "3de9156cacbcdce2"
+    },
+    {
+     "title": "PEDIDO UCL - RODADA 7",
+     "requester": "Eric de Carvalho, 28/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "05/01",
+     "overdue": false,
+     "warning": false,
+     "arts": 14,
+     "details": "14 artes: Real x LASK – carrossel Mbappé (6 telas) + 2 artes; Sporting x Barcelona – carrossel Raphinha (4 telas) + 2 artes.",
+     "key": "016c60fecee2bab3"
+    },
+    {
+     "title": "Pedido de Efemérides JANEIRO - Segunda SEMANA [08/01 ATÉ 14/01]",
+     "requester": "Paulo Tavares, 23/12",
+     "nucleo": "Efemérides",
+     "deadline": "07/01 a 13/01 (véspera de cada data)",
+     "overdue": false,
+     "warning": true,
+     "arts": 11,
+     "details": "11 artes: Roberto Dinamite, Rodrygo, “Obrigado!”, Arrascaeta (2), Gabigol (2), Belém 411 anos, Dia do treinador e Corinthians Mundial 2000 (2). ⚠ “Predestinado” fala em três finais, mas o e-mail lista só duas.",
+     "key": "b68ff881e2bf2d34"
+    },
+    {
+     "title": "PEDIDO DE ARTES - HLTV AWARDS 2026",
+     "requester": "Paulo Tavares, 21/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "09/01 (evento) ⚠",
+     "overdue": false,
+     "warning": true,
+     "arts": 4,
+     "details": "4 artes: DUMAU, KSCERATO, FalleN e SIDDE. ⚠ Sem prazo no e-mail; considerei a data da premiação.",
+     "key": "35c48f5e4972aa71"
+    },
+    {
+     "title": "PEDIDO DE ARTES - INÍCIO DO CAMPEONATO CARIOCA 2027 (+ PARTE 2)",
+     "requester": "Paulo Tavares, 22/12 e 25/12",
+     "nucleo": "FUTBR",
+     "deadline": "13/01 (início) ⚠",
+     "overdue": false,
+     "warning": true,
+     "arts": 9,
+     "details": "9 artes: Parte 1 (5) – Flamengo maior campeão, “Sabia disso?”, ranking com mapa do RJ, temporada do Mengão e do Vascão; Parte 2 (4) – itens 6 a 9. ⚠ Sem prazo no e-mail.",
+     "key": "b2366a06dd4282b7"
+    },
+    {
+     "title": "ARTES PÓS - FIFA THE BEST 2026",
+     "requester": "Andrey Barbosa, 29/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "15/01",
+     "overdue": false,
+     "warning": false,
+     "arts": 22,
+     "details": "22 artes: Alexia (2), Kane (3), Yamal (7) + PSD padrão com 10 versões por categoria.",
+     "key": "6a5c41cb3ad36a45"
+    },
+    {
+     "title": "Pedido de artes Supercopa do Brasil 2027 - Flamengo x Palmeiras (PARTES 1 e 2)",
+     "requester": "Paulo Tavares, 25/12 e 26/12",
+     "nucleo": "FUTBR",
+     "deadline": "24/01 (jogo) ⚠",
+     "overdue": false,
+     "warning": true,
+     "arts": 24,
+     "details": "24 artes: Parte 1 (15) – pré-jogo 2 a 5; pós Flamengo 6, 7, 9, 10 e 11; pós Palmeiras 12 a 16 e 18. Parte 2 (9) – “Vale o desempate!”, carrossel “Toda vez que eles se enfrentam” (3 telas), Papa, “O dono da Supercopa”, títulos BH + Arrascaeta (com ajuste), “O pesadelo rubro-negro” e Abel. ⚠ Sem prazo no e-mail.",
+     "key": "ddc1574bd3e6abee"
+    },
+    {
+     "title": "PEDIDO DE ARTES - PRÉ 1ª RODADA DO BRASILEIRÃO (+ PARTE 2)",
+     "requester": "Paulo Tavares, 21/12 e 25/12",
+     "nucleo": "FUTBR",
+     "deadline": "27/01 (1ª rodada) ⚠",
+     "overdue": false,
+     "warning": true,
+     "arts": 39,
+     "details": "39 artes: Parte 1 (19) – itens 1 a 13 (tabela da IA = capa + classificação; carrossel das últimas 5 artes de campeão = capa + 5). Parte 2 (20) – itens 14, 15, 17 e 19 a 22 + carrossel “Melhor ataque” (6) + carrossel “O torcedor já está assim” (7). ⚠ Sem prazo no e-mail.",
+     "key": "82addde05ad33d98"
+    },
+    {
+     "title": "RE: PEDIDO DE ARTES SUPERCOPA DA ESPANHA 2027 [PARTE 2]",
+     "requester": "Paulo Tavares, 26/12",
+     "nucleo": "MFM / Promoção",
+     "deadline": "02/02 (1ª semi) ⚠",
+     "overdue": false,
+     "warning": true,
+     "arts": 3,
+     "details": "3 artes: ranking de títulos nacionais (16) e eliminados Real Madrid e Real Sociedad (19 e 20). ⚠ Sem prazo no e-mail.",
+     "key": "598083cf684b129e"
+    }
+   ],
+   "subtotal": 149
+  },
+  "left": "Pedido Fim de Ano - MFM, carrossel 42 – cidades (13 telas, Davi em 31/12); carrossel 2026 / 7 Six Seven (9 telas, Michael em 01/01).",
+  "entered": "Pedido Carrossel 2026 / 7 Six Seven (repassado ao mailing em 31/12): carrossel já entregue, fica o reel (1).",
+  "toConfirm": "Supercopa da Espanha Parte 2, itens 17 e 18 (repetem os itens 3 e 4 da Parte 1); Pré 1ª rodada Parte 2, item 16 (“arte ou carrossel” do jejum, sem nº de telas); Supercopa do Brasil, item 1 (se o modelo 01-02-FUTBR-DV-4 precisa de atualização) e carrosséis 8 e 17 (sem nº de telas); FIFA The Best pós veio como “primeira parte”, deve chegar mais.",
+  "subject": "Demandas em aberto até domingo (03/01)",
+  "receivedAt": "2027-01-01T13:57:10Z",
+  "sender": "Assis, Charles",
+  "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OABGAAAAAAAa4BqnKpTVRo1DBOpJ%2F39sBwBxoJrjsIDMRpFNBHmHa1whAAAA2ZAQAACxKhi%2Fug9LSY%2BpliaUj5W0AAnA6azsAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+  "history": [
+   {
+    "at": "2026-12-19T13:57:50Z",
+    "subject": "Demandas em aberto até domingo (20/12)",
+    "total": null,
+    "after": null
+   },
+   {
+    "at": "2026-12-20T13:56:18Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 36,
+    "after": null
+   },
+   {
+    "at": "2026-12-21T13:55:42Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 33,
+    "after": null
+   },
+   {
+    "at": "2026-12-22T13:57:54Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 23,
+    "after": null
+   },
+   {
+    "at": "2026-12-23T13:56:12Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 16,
+    "after": null
+   },
+   {
+    "at": "2026-12-24T13:56:04Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 23,
+    "after": null
+   },
+   {
+    "at": "2026-12-25T13:55:30Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 20,
+    "after": 61
+   },
+   {
+    "at": "2026-12-26T13:56:53Z",
+    "subject": "Demandas em aberto até domingo (27/12)",
+    "total": 20,
+    "after": null
+   },
+   {
+    "at": "2026-12-27T13:55:39Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 18,
+    "after": null
+   },
+   {
+    "at": "2026-12-28T13:57:28Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 18,
+    "after": 109
+   },
+   {
+    "at": "2026-12-29T13:56:13Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 37,
+    "after": null
+   },
+   {
+    "at": "2026-12-30T13:56:37Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 36,
+    "after": null
+   },
+   {
+    "at": "2026-12-31T13:56:31Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 13,
+    "after": null
+   },
+   {
+    "at": "2027-01-01T13:57:10Z",
+    "subject": "Demandas em aberto até domingo (03/01)",
+    "total": 1,
+    "after": 149
+   }
+  ]
+ }
 }
