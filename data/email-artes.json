@@ -1,8 +1,8 @@
 {
  "version": 2,
  "enabled": true,
- "generatedAt": "2027-01-01T15:33:42Z",
- "lastSuccessfulSync": "2027-01-01T15:33:42Z",
+ "generatedAt": "2027-01-01T16:11:29Z",
+ "lastSuccessfulSync": "2027-01-01T16:11:29Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -16,7 +16,8 @@
    "deliveredQuantity": null,
    "status": "parcial",
    "categories": [
-    "FUTBR"
+    "FUTBR",
+    "FUT EUROPEU"
    ],
    "responsible": null,
    "adjustmentCount": 6,
@@ -112,7 +113,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -168,7 +171,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -196,7 +201,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -224,7 +231,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "parcial",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -277,7 +286,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -564,7 +575,8 @@
    "deliveredQuantity": null,
    "status": "parcial",
    "categories": [
-    "FIM DE ANO"
+    "FIM DE ANO",
+    "FUT EUROPEU"
    ],
    "responsible": null,
    "adjustmentCount": 5,
@@ -929,7 +941,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "INSTITUCIONAIS"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -970,7 +984,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": 2,
    "needsReview": false,
@@ -1103,7 +1119,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": 1,
    "needsReview": false,
@@ -1144,7 +1162,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": "ALICE",
    "adjustmentCount": null,
    "needsReview": false,
@@ -1301,7 +1321,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -1989,7 +2011,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -2079,7 +2103,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "DAVI",
    "adjustmentCount": null,
    "needsReview": false,
@@ -2125,7 +2151,10 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR",
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": true,
@@ -2212,7 +2241,10 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR",
+    "FUT EUROPEU"
+   ],
    "responsible": "BITTO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -2292,7 +2324,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": "CHARLES",
    "adjustmentCount": null,
    "needsReview": false,
@@ -2328,7 +2362,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "CHARLES",
    "adjustmentCount": null,
    "needsReview": false,
@@ -2641,7 +2677,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -2732,7 +2770,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -2794,7 +2834,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": true,
@@ -2926,7 +2968,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -2996,7 +3040,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3032,7 +3078,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "INSTITUCIONAIS"
+   ],
    "responsible": "RODRIGO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3136,7 +3184,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3208,7 +3258,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3249,7 +3301,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "INSTITUCIONAIS"
+   ],
    "responsible": "OLAVO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3315,7 +3369,10 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FIM DE ANO",
+    "INSTITUCIONAIS"
+   ],
    "responsible": "VICTOR",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3356,7 +3413,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3457,7 +3516,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3485,7 +3546,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3573,7 +3636,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "INSTITUCIONAIS"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3601,7 +3666,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3629,7 +3696,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "parcial",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "BITTO",
    "adjustmentCount": 2,
    "needsReview": false,
@@ -3670,7 +3739,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "pendente",
-   "categories": [],
+   "categories": [
+    "FUT EUROPEU"
+   ],
    "responsible": null,
    "adjustmentCount": null,
    "needsReview": false,
@@ -3698,7 +3769,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "DAVI",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3749,7 +3822,9 @@
    "quantity": null,
    "deliveredQuantity": null,
    "status": "concluida",
-   "categories": [],
+   "categories": [
+    "FUTBR"
+   ],
    "responsible": "BITTO",
    "adjustmentCount": null,
    "needsReview": false,
@@ -3777,6 +3852,42 @@
     }
    ],
    "artCount": 12,
+   "alterationCount": 0,
+   "hbomax": false,
+   "commercial": false
+  },
+  {
+   "id": "4075a98f66b87addf5eb375cde64a12ea27278dc0c01adbb40b9b25bce5bcc92",
+   "receivedAt": "2026-12-31T14:57:56Z",
+   "requestedAt": "2026-12-31T14:57:38Z",
+   "deliveredAt": "2027-01-01T00:16:47Z",
+   "dueAt": null,
+   "quantity": null,
+   "deliveredQuantity": null,
+   "status": "concluida",
+   "categories": [],
+   "responsible": "MICHAEL",
+   "adjustmentCount": null,
+   "needsReview": false,
+   "title": "Pedido Carrossel 2026 / 7 Six Seven",
+   "requester": "Cavalcante, Davi",
+   "pinned": false,
+   "designers": [
+    "MICHAEL"
+   ],
+   "firstDeliveredAt": "2027-01-01T00:16:47Z",
+   "deliveryCount": 1,
+   "messageCount": 2,
+   "lastActivityAt": "2027-01-01T00:16:47Z",
+   "conversationKey": "AAQkAGUxOWIwZjg5LTY1MjUtNDQ0ZC1iMjQ3LWU3MjAwNDY1NDM1OAAQALMrG_KnZEZ-i1oVXU7q-cg=",
+   "deliveries": [
+    {
+     "at": "2027-01-01T00:16:47Z",
+     "designer": "MICHAEL",
+     "arts": 9
+    }
+   ],
+   "artCount": 9,
    "alterationCount": 0,
    "hbomax": false,
    "commercial": false
