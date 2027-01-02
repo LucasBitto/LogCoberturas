@@ -149,6 +149,9 @@ function mesAnterior() {
     }, mes);
     // espera os dados de e-mail (aba Artes por e-mail) para somar chat + e-mail
     await page.waitForFunction(() => typeof emState !== 'undefined' && !emState.busy && (emState.snapshot || emState.error || emState.missing), { timeout: 60000 }).catch(() => {});
+    // espera a aba Tarefas (itens concluídos na planilha também contam como e-mail)
+    await page.waitForFunction(() => typeof dmTf === 'undefined' || (!dmTf.loading && (dmTfReady() || dmTf.error)), { timeout: 45000 }).catch(() => {});
+    await page.evaluate(() => { if (typeof renderDemandas === 'function') renderDemandas(); }).catch(() => {});
     const email = await page.evaluate(() => typeof emState !== 'undefined' && emState.snapshot ? 'ok' : (typeof emState !== 'undefined' ? (emState.error || 'sem arquivo') : 'indisponivel'));
     console.log('Dados de e-mail para Demandas:', email);
     await new Promise(r => setTimeout(r, 2500));
