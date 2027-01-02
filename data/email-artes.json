@@ -1,8 +1,8 @@
 {
  "version": 1,
  "enabled": true,
- "generatedAt": "2027-01-02T12:34:33Z",
- "lastSuccessfulSync": "2027-01-02T12:34:33Z",
+ "generatedAt": "2027-01-02T13:33:36Z",
+ "lastSuccessfulSync": "2027-01-02T13:33:36Z",
  "coverageStart": "2026-12-01T03:00:00Z",
  "source": "outlook-group",
  "requests": [
@@ -3594,7 +3594,79 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT BR",
+    "title": "PEDIDO DE ARTES SUPERCOPA DO BRASIL 2027 - FLAMENGO X PALMEIRAS [PARTE 2]",
+    "items": [
+     {
+      "group": "PRÉ-JOGO",
+      "title": "1) VALE O DESEMPATE!",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PRÉ-JOGO",
+      "title": "2) TODA VEZ QUE ELES SE ENFRENTAM NA SUPERCOPA...",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "3) O PRIMEIRO TROFÉU DE JOAQUIM PAPA NO FLAMENGO!",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "4) O DONO DA SUPERCOPA!",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "5) CONSEGUIMOS FAZER UMA ATE ATUALIZADA",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "6) CAMPEONATO CARIOCA (6): 2019, 2020, 2021, 2024, 2025 E 2026",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "7) CAMPEONATO BRASILEIRO (4): 2019, 2020, 2025 E 2026",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "8) COPA LIBERTADORES (3): 2019, 2022 E 2025",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "9) SUPERCOPA REI (4): 2020, 2021, 2025 E 2027",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "10) COPA DO BRASIL (2): 2022 E 2024",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "PÓS-JOGO FLAMENGO CAMPEÃO",
+      "title": "11) RECOPA SUL-AMERICANA (1): 2020",
+      "due": "",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "c3cf741b01b3465ede49190fad42b8a4ea1bbb5c954226212b30812c00abcd71",
@@ -3624,7 +3696,43 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT EUR",
+    "title": "PEDIDO DE ARTES SUPERCOPA DA ESPANHA 2027 [PARTE 2]",
+    "items": [
+     {
+      "group": "POSSÍVEL PRÉ-FINAL",
+      "title": "1) LA LIGA + COPA DO REI + SUPERCOPA DA ESPANHA",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "POSSÍVEL PRÉ-FINAL",
+      "title": "2) ESCUDO BARCELONA COM TÍTULO: ‘ELIMINADO – SUPERCOPA DA ESPANHA 2027’",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "POSSÍVEL PRÉ-FINAL",
+      "title": "3) ESCUDO ATL. DE MADRID COM TÍTULO: ‘ELIMINADO – SUPERCOPA DA ESPANHA 2027’",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "POSSÍVEL PRÉ-FINAL",
+      "title": "4) ESCUDO REAL MADRID COM TÍTULO: ‘ELIMINADO – SUPERCOPA DA ESPANHA 2027’",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "POSSÍVEL PRÉ-FINAL",
+      "title": "5) ESCUDO REAL SOCIEDAD COM TÍTULO: ‘ELIMINADO – SUPERCOPA DA ESPANHA 2027’",
+      "due": "",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "124de5cc43704fbfca9d0a0a89670816f37e33a735966f66d754b4a435815aea",
@@ -3654,7 +3762,49 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT EUR",
+    "title": "PEDIDO UCL - RODADA 7",
+    "items": [
+     {
+      "group": "REAL MADRID X LASK — 19/01, 16H45",
+      "title": "1) ELES SÓ PENSAM NA CHAMPIONS",
+      "due": "05/01",
+      "note": "Carrossel — 6 telas"
+     },
+     {
+      "group": "REAL MADRID X LASK — 19/01, 16H45",
+      "title": "2) ELES SÓ PENSAM NA CHAMPIONS",
+      "due": "05/01",
+      "note": ""
+     },
+     {
+      "group": "REAL MADRID X LASK — 19/01, 16H45",
+      "title": "3) PELA DÉCIMA SEXTA",
+      "due": "05/01",
+      "note": ""
+     },
+     {
+      "group": "SPORTING X BARCELONA — 20/01, 16H45",
+      "title": "4) DE VOLTA AO ALVALADE",
+      "due": "05/01",
+      "note": "Carrossel — 4 telas"
+     },
+     {
+      "group": "SPORTING X BARCELONA — 20/01, 16H45",
+      "title": "5) SONHO COM A CHAMPIONS",
+      "due": "05/01",
+      "note": ""
+     },
+     {
+      "group": "SPORTING X BARCELONA — 20/01, 16H45",
+      "title": "6) É HORA DE ENCARAR O LEÃO",
+      "due": "05/01",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "f66fd24b58a5d0395d13d1cd4daa60d3d4baf5ccfe8648fef814c3d6aa50c896",
@@ -3684,7 +3834,43 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT GERAL",
+    "title": "PEDIDO COMPETIÇÕES 2027",
+    "items": [
+     {
+      "group": "",
+      "title": "1) A CASA DAS GRANDES HISTÓRIAS",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "2) 2027 TERÁ O FUTEBOL O ANO INTEIRO",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "3) 2027 É O ANO DOS SONHOS",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "4) CASA DAS COMPETIÇÕES",
+      "due": "04/01",
+      "note": "Carrossel — 5 telas"
+     },
+     {
+      "group": "",
+      "title": "5) PREPARE-SE: EM 2027, A EMOÇÃO VAI MORAR NA TNT SPORTS",
+      "due": "04/01",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "02cbaaa6e4297f20ee693c27af6cdd0d247b575f7ef98f14b3588c495d5ed500",
@@ -3715,7 +3901,97 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT GERAL",
+    "title": "ARTES PRÉ - FIFA THE BEST 2026",
+    "items": [
+     {
+      "group": "",
+      "title": "1) KANE: BOLA DE OURO E THE BEST NA MESMA TEMPORADA?",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "2) MELHOR DO MUNDO AOS 19 ANOS?",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "3) MELHOR DO MUNDO PELA PRIMEIRA VEZ? — KYLIAN MBAPPÉ",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "4) QUEM É O FAVORITO — HARRY KANE | LAMINE YAMAL | KYLIAN MBAPPÉ",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "5) INDICADO AO MELHOR DO MUNDO NO FIFA THE BEST!",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "6) MESSI FORA DA LISTA DO THE BEST!",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "7) CR7 FORA DA LISTA DO THE BEST!",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "8) INDICADO AO MELHOR DO MUNDO NO FIFA THE BEST!",
+      "due": "04/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "9) VINI JR. FORA DA LISTA DO THE BEST!",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "10) INDICADO AO MELHOR DO MUNDO NO FIFA THE BEST!",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "11) INDICADO AO MELHOR DO MUNDO NO FIFA THE BEST!",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "12) RAPHINHA FORA DA LISTA DO THE BEST!",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "13) QUEM É O MELHOR DO MUNDO? (EM MENOR ESCALA)",
+      "due": "08/01",
+      "note": ""
+     },
+     {
+      "group": "[NOMES + FOTOS]",
+      "title": "14) QUEM É A MELHOR DO MUNDO? — INDICADAS AO FIFA THE BEST — [NOMES + FOTOS]",
+      "due": "08/01",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "84bce91bf3d07f55ef9dac9bf47cf756f5bdd049efb7830f21019a5a44c30d59",
@@ -3758,7 +4034,25 @@
    "artCount": 3,
    "alterationCount": 2,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT BR",
+    "title": "ARTES CONTRATAÇÕES",
+    "items": [
+     {
+      "group": "",
+      "title": "1) ARTE ALINNE FANELLI",
+      "due": "",
+      "note": ""
+     },
+     {
+      "group": "",
+      "title": "2) ARTE CARLA PESSOA",
+      "due": "",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "157e58c1d3d2d3f8124737ebe8f3c9fdf8fee342c264bc4a09c65515c9e10c45",
@@ -3789,7 +4083,91 @@
    "artCount": 0,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT GERAL",
+    "title": "ARTES PÓS - FIFA THE BEST 2026",
+    "items": [
+     {
+      "group": "ALEXIA PUTELLAS THE BEST",
+      "title": "1) MELHOR JOGADORA — ALEXIA PUTELLAS — LONDON CITY LIONESSES | BARCELONA | ESPANHA",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "ALEXIA PUTELLAS THE BEST",
+      "title": "2) TRÊS VEZES A MELHOR!",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "HARRY KANE THE BEST",
+      "title": "3) MELHOR JOGADOR — HARRY KANE — BAYERN | INGLATERRA",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "HARRY KANE THE BEST",
+      "title": "4) RELEMBRAR O ASSUNTO DA \"SECA\" DO KANE. REAPROVEITAR E ATUALIZAR A ARTE \"15-10-BOLADEOURO-CJ-1\".",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "HARRY KANE THE BEST",
+      "title": "5) 2025/26 FOI A TEMPORADA DE HARRY KANE!",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "LAMINE YAMAL THE BEST",
+      "title": "6) PRIMEIRA ARTE A SUBIR CASO YAMAL VENÇA.",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "7) 19 ANOS E MELHOR DO MUNDO.",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "8) CAMPEÃO DO MUNDO ✅ — MELHOR DO MUNDO ✅",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "9) 15 ANOS --> 18 ANOS --> 19 ANOS",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "10) A NOVA ERA TEM DONO?",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "11) AGORA FALTA ELA...",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "12) REAPROVEITAR E ATUALIZAR O RENDER DA ARTE \"14-12-MFM-PM-5\". TRATA-SE DO YAMAL CRIANÇA OLHANDO PARA SI MESMO N…",
+      "due": "15/01",
+      "note": ""
+     },
+     {
+      "group": "BARCELONA | ESPANHA",
+      "title": "13) PSD PADRÃO. PRECISAMOS TROCAR FOTO, NOME E CATEGORIA SEM UM DESIGNER ONLINE. DEIXAR MÁSCARA PRONTA PARA A FOT…",
+      "due": "15/01",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "64338f1866c017a8060cfd14f2867c0124c6d8ee97e87077ef617b689da72886",
@@ -3842,7 +4220,133 @@
    "artCount": 38,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT SULAM.",
+    "title": "ARTES - REI DA AMÉRICA",
+    "items": [
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "1) GUSTAVO GÓMEZ — REI DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "2) O XERIFE VIROU REI!",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "3) 3º LUGAR - 2020",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "4) FLACO LÓPEZ — REI DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "5) A AMÉRICA É DO FLACO!",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "6) REI DA AMÉRICA — ARTILHEIRO DO PALMEIRAS ✅ | 4 TÍTULOS NO ANO ✅",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "7) MESSI — REI DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "8) NÃO VENCEU",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "REI DA AMÉRICA",
+      "title": "9) CARROSEL DE REPERCUSSÃO",
+      "due": "30/12",
+      "note": "Carrossel"
+     },
+     {
+      "group": "DE ARRASCAETA",
+      "title": "10) LEANDRO PAREDES — REI DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "11) ABEL FERREIRA — MELHOR TREINADOR DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "12) O MELHOR TREINADOR DA AMÉRICA!",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "13) LIONEL SCALONI — MELHOR TREINADOR DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "14) RODOLFO ARRUABARRENA — MELHOR TREINADOR DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "15) JOAQUÍN PAPA — MELHOR TREINADOR DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "MELHOR TÉCNICO DA AMÉRICA",
+      "title": "16) O MELHOR DA AMÉRICA É DO FLAMENGO!",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "DEMAIS CATEGORIAS (PSD)",
+      "title": "17) [NOME DA VENCEDORA] — RAINHA DA AMÉRICA 2026",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "DEMAIS CATEGORIAS (PSD)",
+      "title": "18) O TIME IDEAL DA AMÉRICA 2026 — [11 NOMES]",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "DEMAIS CATEGORIAS (PSD)",
+      "title": "19) O MELHOR JOGADOR DO FUTEBOL BRASILEIRO — [NOME] - [CLUBE] - [BANDEIRA DA NACIONALIDADE]",
+      "due": "30/12",
+      "note": ""
+     },
+     {
+      "group": "DEMAIS CATEGORIAS (PSD)",
+      "title": "20) OS MELHORES DE CADA PAÍS — [PAÍS] - [NOME] - [ESCUDO]",
+      "due": "30/12",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "0702d7db2ed8392d9b40246bf093f8a229b1e12735fafe633d5edac8b11aa73f",
@@ -3885,7 +4389,19 @@
    "artCount": 12,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT BR",
+    "title": "PEDIDO DE CARROSSEL | GRINGOS EM TIMES BRASILEIROS",
+    "items": [
+     {
+      "group": "",
+      "title": "1) PEDIDO DE CARROSSEL | GRINGOS EM TIMES BRASILEIROS",
+      "due": "",
+      "note": ""
+     }
+    ]
+   }
   },
   {
    "id": "4075a98f66b87addf5eb375cde64a12ea27278dc0c01adbb40b9b25bce5bcc92",
@@ -3921,7 +4437,19 @@
    "artCount": 9,
    "alterationCount": 0,
    "hbomax": false,
-   "commercial": false
+   "commercial": false,
+   "sheetDraft": {
+    "tab": "FUT GERAL",
+    "title": "PEDIDO CARROSSEL 2026 / 7 SIX SEVEN",
+    "items": [
+     {
+      "group": "",
+      "title": "1) PEDIDO CARROSSEL 2026 / 7 SIX SEVEN",
+      "due": "",
+      "note": ""
+     }
+    ]
+   }
   }
  ],
  "openDigest": {
